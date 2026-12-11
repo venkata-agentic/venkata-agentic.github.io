@@ -134,6 +134,9 @@
   .career .yrs { color: var(--muted); }
 
   footer { padding: 40px 0 64px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
+  footer h2 { font-size: 1.25rem; color: var(--ink); margin-bottom: 8px; }
+  footer .log { margin-bottom: 28px; }
+  footer .log div { padding: 8px 0; }
 
   @media (max-width: 860px) {
     header.hero { padding: 56px 0 48px; }
@@ -255,6 +258,15 @@
   </main>
 
   <footer>
+    <h2 id="h-run">JobPilot's latest run</h2>
+    <dl class="log" aria-labelledby="h-run">
+      <div><dt>Date</dt><dd>Dec 11, 2026</dd></div>
+      <div><dt>Model</dt><dd>Claude Opus 5.5 by Anthropic, through Claude Code</dd></div>
+      <div><dt>Plan</dt><dd>Claude Pro subscription</dd></div>
+      <div><dt>Tokens</dt><dd>3.48M, mostly the agent re-reading its own cached context</dd></div>
+      <div><dt>MCP servers</dt><dd>2</dd></div>
+      <div><dt>Paid API use</dt><dd>None. This run was covered by the Claude Pro plan, with no API charges.</dd></div>
+    </dl>
     <p>Built with Claude Code and hosted on GitHub Pages. Updated as the agents grow.</p>
   </footer>
 

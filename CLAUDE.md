@@ -24,7 +24,10 @@ There is no build, lint or test step. Open `index.html` in a browser to preview.
 
 JobPilot's code is a separate local project that isn't on GitHub, so don't link to a repo for it. Its run figures come from its `logs/` and `jobs/reports/` folders. Don't publish the companies or roles named there. Details of a run appear in several places, so update them together:
 
-- The trace's date and counts, and the matching build log entry.
+- The trace's date and counts, the matching build log entry, and the footer's "JobPilot's latest run" panel.
+  - Token counts come from that run's session transcript in `~/.claude/projects/C--Users-venka-job-pilot/`. Count each assistant message ID once, because its usage is repeated on several lines.
+  - "MCP servers" shows only how many the run used. Don't name them on the page.
+  - "Paid API use" is "None" only if that run called no paid API. Check it for each run: the daily run uses the Claude Pro plan, but `job_pilot/parse_jobs.py` bills the Anthropic API key in JobPilot's `.env`. If a run used a paid API, name it and give the cost instead of the "None" text.
 - Milestone statuses, when the log reports progress on them.
 - The claim that JobPilot never submits applications, which appears in the boundary statement, the trace's `gate` line, the constraints list and the log.
 
