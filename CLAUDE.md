@@ -1,0 +1,31 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+Personal site and public build log for Venkata Pedereddla, hosted on GitHub Pages as a user site (`venkata-agentic.github.io`). The whole site is `index.html`: inline CSS, no JavaScript, no dependencies except Google Fonts (Archivo, JetBrains Mono).
+
+There is no build, lint or test step. Open `index.html` in a browser to preview. `main` is the only branch, so treat a push to it as a live deploy.
+
+## Structure and conventions
+
+- **Sections** follow one pattern: `<section aria-labelledby="h-x"><div class="sec"><h2 id="h-x">…</h2><div class="body">…</div></div></section>`. `.sec` puts the heading in a left column and collapses to one column at 860px. The 112px label columns (milestones, log, career) collapse at 520px.
+- **Projects** are each an `<article class="project">` inside the Projects section, with an `h3` name and `h4` subheadings. Keep `id="jobpilot"`, because the hero links to it.
+- **Colors** are custom properties in `:root`; the highlight colors inside the trace block are the exception and are hardcoded. Archivo is a variable font, and headings are condensed through `font-variation-settings: "wdth"`.
+- **The trace** (`figure.trace`) is the page's one deliberately bold element.
+  - Each line is a `<span class="line">` inside a `<pre>`, so whitespace is significant. Each newline sits inside its span, before `</span>`.
+  - The reveal animation has one hardcoded `:nth-child` delay per line, for 8 lines. A new line needs its own delay, or it appears first, out of order.
+  - The animation, including the initial `opacity: 0`, must stay inside the `prefers-reduced-motion: no-preference` query so the text is visible without it.
+- **Milestones** (`ol.milestones`) are in build order, with status classes `s-done`, `s-doing` and `s-next`.
+- **The build log** (`dl.log`) is dated, newest first.
+
+## Content that must stay in sync
+
+JobPilot's code lives in a separate repo (`venkata-agentic/job-pilot`); this page only describes it. Details of a run appear in several places, so update them together:
+
+- The trace's date and counts, and the matching build log entry.
+- Milestone statuses, when the log reports progress on them.
+- The claim that JobPilot never submits applications, which appears in the boundary statement, the trace's `gate` line, the constraints list and the log.
+
+Run figures, dates and credentials are factual claims about a real person and real runs. Take them from the user or the JobPilot repo; never invent them.

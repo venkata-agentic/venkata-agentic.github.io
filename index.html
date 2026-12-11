@@ -57,7 +57,7 @@
   .story { font-size: 1.15rem; line-height: 1.55; margin-top: 20px; }
   .summary { font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
   .boundary { font-weight: 700; font-size: 1.15rem; border-left: 4px solid var(--doing); padding-left: 16px; margin: 24px 0; }
-  .body h3 { margin-top: 36px; }
+  .body h4 { margin-top: 36px; }
   figure.trace { max-width: 620px; margin: 8px 0 8px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0; padding: 0; list-style: none; font-weight: 600; }
 
@@ -101,9 +101,10 @@
     font-variation-settings: "wdth" 80;
     margin: 0;
   }
-  h3 { font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
+  h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-variation-settings: "wdth" 80; margin: 0 0 16px; }
+  h4 { font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
   p { margin: 0 0 16px; max-width: var(--measure); }
-  .body > :last-child { margin-bottom: 0; }
+  .body > :last-child, .project > :last-child { margin-bottom: 0; }
 
   /* Milestones: a real sequence, so it is an ordered list */
   ol.milestones { list-style: none; margin: 24px 0 28px; padding: 0; max-width: var(--measure); }
@@ -181,10 +182,12 @@
       </div>
     </section>
 
-    <section id="jobpilot" aria-labelledby="h-jobpilot">
+    <section id="projects" aria-labelledby="h-projects">
       <div class="sec">
-        <h2 id="h-jobpilot">JobPilot</h2>
+        <h2 id="h-projects">Projects</h2>
         <div class="body">
+          <article class="project" id="jobpilot" aria-labelledby="h-jobpilot">
+          <h3 id="h-jobpilot">JobPilot</h3>
           <p class="summary">An AI agent that does the research phase of a job search and leaves the decisions to me.</p>
           <p>Every weekday it searches for my target roles, reads each posting in full, evaluates the fit against my background, and writes a report explaining what it recommends and why. It runs unattended through Claude Code on a schedule.</p>
           <p class="boundary">It can research on its own. It cannot apply.<br>That boundary is intentional.</p>
@@ -198,10 +201,10 @@
 </span><span class="line"><span class="gate">gate</span>    submit             0 sent, by design
 </span><span class="line"><span class="k">report</span>  jobs/reports/2026-11-24.md
 </span><span class="line"><span class="ok">done</span>    exit 0             5 min 34 s</span></pre>
-            <figcaption id="trace-cap">Today's run, condensed from the agent's log.</figcaption>
+            <figcaption id="trace-cap">A recent run, condensed from the agent's log.</figcaption>
           </figure>
 
-          <h3>AI capability without losing control</h3>
+          <h4>AI capability without losing control</h4>
           <p>Many agent demos focus on what the model can do. I'm just as interested in what it should not do. JobPilot runs under explicit constraints:</p>
           <ul class="rules">
             <li>It can write only to one approved folder. Every other tool is denied.</li>
@@ -212,7 +215,7 @@
           </ul>
           <p>A trustworthy AI system needs boundaries as much as capabilities.</p>
 
-          <h3>Where the build stands</h3>
+          <h4>Where the build stands</h4>
           <ol class="milestones" aria-label="Build progress, in order">
             <li><span class="status s-done">Done</span><span>Project setup: master resume, preferences, a tracker and 10 real postings</span></li>
             <li><span class="status s-done">Running</span><span>Daily unattended search with a written report per run</span></li>
@@ -220,6 +223,7 @@
             <li><span class="status s-next">Next</span><span>A fit scorer measured against my own labels, a resume-tailoring skill, a tracker MCP server and an approval-gated apply step</span></li>
           </ol>
           <p><a href="https://github.com/venkata-agentic/job-pilot">Code and design notes on GitHub</a></p>
+          </article>
         </div>
       </div>
     </section>
