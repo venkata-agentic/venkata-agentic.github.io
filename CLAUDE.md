@@ -18,14 +18,14 @@ There is no build, lint or test step. Open `index.html` in a browser to preview.
   - The reveal animation has one hardcoded `:nth-child` delay per line, for 8 lines. A new line needs its own delay, or it appears first, out of order.
   - The animation, including the initial `opacity: 0`, must stay inside the `prefers-reduced-motion: no-preference` query so the text is visible without it.
 - **Milestones** (`ol.milestones`) are in build order, with status classes `s-done`, `s-doing` and `s-next`.
-- **The build log** (`dl.log`) is dated, newest first.
+- **The build log** (`dl.log`) shows only the latest entry. Replace it rather than adding to it.
 
 ## Content that must stay in sync
 
-JobPilot's code lives in a separate repo (`venkata-agentic/job-pilot`); this page only describes it. Details of a run appear in several places, so update them together:
+JobPilot's code is a separate local project that isn't on GitHub, so don't link to a repo for it. Its run figures come from its `logs/` and `jobs/reports/` folders. Don't publish the companies or roles named there. Details of a run appear in several places, so update them together:
 
 - The trace's date and counts, and the matching build log entry.
 - Milestone statuses, when the log reports progress on them.
 - The claim that JobPilot never submits applications, which appears in the boundary statement, the trace's `gate` line, the constraints list and the log.
 
-Run figures, dates and credentials are factual claims about a real person and real runs. Take them from the user or the JobPilot repo; never invent them.
+Run figures, dates and credentials are factual claims about a real person and real runs. Take them from the user or the JobPilot logs and reports; never invent them.

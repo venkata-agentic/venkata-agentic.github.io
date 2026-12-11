@@ -189,18 +189,18 @@
           <article class="project" id="jobpilot" aria-labelledby="h-jobpilot">
           <h3 id="h-jobpilot">JobPilot</h3>
           <p class="summary">An AI agent that does the research phase of a job search and leaves the decisions to me.</p>
-          <p>Every weekday it searches for my target roles, reads each posting in full, evaluates the fit against my background, and writes a report explaining what it recommends and why. It runs unattended through Claude Code on a schedule.</p>
+          <p>Every day it searches for my target roles, reads the promising postings in full where it can, evaluates the fit against my background, and writes a report explaining what it recommends and why. It runs unattended through Claude Code on a schedule.</p>
           <p class="boundary">It can research on its own. It cannot apply.<br>That boundary is intentional.</p>
 
           <figure class="trace" aria-labelledby="trace-cap">
-<pre><span class="line"><span class="k">run</span>     2026-11-24 17:56   unattended, scheduled
+<pre><span class="line"><span class="k">run</span>     2026-12-11 15:25   unattended, scheduled
 </span><span class="line"><span class="k">read</span>    preferences.yaml  master_resume.md
-</span><span class="line"><span class="k">tool</span>    search_jobs        x18
-</span><span class="line"><span class="k">tool</span>    get_job_details    x26
-</span><span class="line"><span class="k">write</span>   jobs/inbox/        12 roles saved
+</span><span class="line"><span class="k">tool</span>    search_jobs        x31
+</span><span class="line"><span class="k">tool</span>    detail lookups     x16
+</span><span class="line"><span class="k">write</span>   jobs/inbox/        9 roles saved
 </span><span class="line"><span class="gate">gate</span>    submit             0 sent, by design
-</span><span class="line"><span class="k">report</span>  jobs/reports/2026-11-24.md
-</span><span class="line"><span class="ok">done</span>    exit 0             5 min 34 s</span></pre>
+</span><span class="line"><span class="k">report</span>  jobs/reports/2026-12-11.md
+</span><span class="line"><span class="ok">done</span>    exit 0             6 min 2 s</span></pre>
             <figcaption id="trace-cap">A recent run, condensed from the agent's log.</figcaption>
           </figure>
 
@@ -211,7 +211,6 @@
             <li>It never submits an application.</li>
             <li>Judgment calls, like work-authorization questions, come back to me marked "needs my answer".</li>
             <li>Unknown information stays unknown. It leaves a field empty rather than guess.</li>
-            <li>It uses only job sources that allow automated access.</li>
           </ul>
           <p>A trustworthy AI system needs boundaries as much as capabilities.</p>
 
@@ -222,7 +221,6 @@
             <li><span class="status s-doing">In progress</span><span>Posting parser: every job as a validated record</span></li>
             <li><span class="status s-next">Next</span><span>A fit scorer measured against my own labels, a resume-tailoring skill, a tracker MCP server and an approval-gated apply step</span></li>
           </ol>
-          <p><a href="https://github.com/venkata-agentic/job-pilot">Code and design notes on GitHub</a></p>
           </article>
         </div>
       </div>
@@ -233,9 +231,7 @@
         <h2 id="h-log">Build log</h2>
         <div class="body">
           <dl class="log">
-            <div><dt>Nov 24, 2026</dt><dd>Third scheduled run: 18 searches, 26 postings read, 12 saved, nothing submitted. Each saved role comes with a one-line reason and the gaps to check before applying.</dd></div>
-            <div><dt>Nov 22, 2026</dt><dd>First unattended run. An agent with no one watching needs an explicit tool allowlist, so the scheduled script names the few tools it may use.</dd></div>
-            <div><dt>Nov 22, 2026</dt><dd>Strict structured output enforces the schema's shape but not every constraint. Length limits still need a check in code.</dd></div>
+            <div><dt>Dec 11, 2026</dt><dd>Latest scheduled run: 31 searches, 16 detail lookups, 9 roles saved, nothing submitted. Six more promising roles couldn't be read in full, so the agent listed them for me to check by hand instead of saving them.</dd></div>
           </dl>
         </div>
       </div>
