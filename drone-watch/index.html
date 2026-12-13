@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drone Watch agent</title>
+<meta name="claude:search" content="Drone Watch: a weekly table of the most talked-about drones, researched and published by a Claude agent with web search. Only drones first launched in 2026 or later are listed. Filter by category, search and sort the table, follow each row to its source, and see how the four-step agent pipeline (research, structure, validate, publish) works along with its latest run stats.">
+<meta name="description" content="A weekly table of the most talked-about drones, researched by a Claude agent with web search and published by GitHub Actions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm engineering briefing — the agent's work shown plainly, then the result.
+   IDEA: a flight-ops status board: a pipeline strip on top, a departures-style table below.
+   PICTURE: the four-stage pipeline with the live run numbers, then the table itself.
+   COLOUR and TYPE: white / deep ink, one sky blue, one signal orange for "new"; IBM Plex Sans + Condensed.
+   LAYOUT: header → pipeline band → controls → table → how-it-works notes; table stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1218);--soft:light-dark(#f3f6fa,#161c25);--ink:light-dark(#121821,#e7ecf3);--mut:light-dark(#5a6677,#9aa7b8);--line:light-dark(#dde3eb,#283140);--blue:light-dark(#1560bd,#6aa8ff);--new:light-dark(#c2410c,#ff9a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+a{color:var(--blue)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header .crumb{font-size:14px;color:var(--mut);margin-bottom:14px}
+header h1{font-size:clamp(34px,5.5vw,52px)}
+header .lede{font-size:18px;max-width:68ch;margin:12px 0 0;color:var(--mut)}
+#summary{font-size:17px;max-width:72ch;margin:18px 0 0}
+#seed{max-width:72ch;margin:18px 0 0;padding-left:14px;border-left:4px solid var(--new)}
+</style>
+<header class="band"><div class="in">
+<div class="crumb"><a href="../">← Venkata Pedereddla</a> · Agent projects</div>
+<h1>Drone Watch: the most talked-about drones, refreshed weekly by a Claude agent</h1>
+<p class="lede">Every Monday, a GitHub Action runs a Claude agent that searches the web, picks the drones getting the most attention, checks its own work and updates this table. Only current-generation drones first launched in 2026 or later make the list, so no legacy models.</p>
+<p id="seed" hidden><b>Starter table.</b> This first version was researched by hand using Claude with web search. The agent's first automatic run will replace it.</p>
+<p id="summary"></p>
+</div></header>
+
+<style>
+.pipe{background:var(--soft);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.step{position:relative;padding:18px 22px 18px 0}
+.step+.step{padding-left:22px;border-left:1px solid var(--line)}
+.step h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.step h2::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--bg);display:grid;place-items:center;font-size:16px}
+.step p{margin:8px 0 0;font-size:15px;color:var(--mut)}
+.step b{color:var(--ink);font-weight:600;white-space:nowrap}
+.run{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.run span b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){padding-left:0;border-left:0}.step:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.step,.step+.step{padding-left:0;border-left:0}.step+.step{border-top:1px solid var(--line)}}
+</style>
+<section class="band pipe" aria-label="How the agent works"><div class="in">
+<div class="steps">
+<div class="step"><h2>Research</h2><p>Claude uses the server-side <b>web_search</b> tool, capped at <b id="cap">8</b> searches, and the agent records every URL it reads.</p></div>
+<div class="step"><h2>Structure</h2><p>A second call forces a <b>tool call</b> with a strict JSON schema: name, maker, category, date, specs, reason, source.</p></div>
+<div class="step"><h2>Validate</h2><p>Plain Python checks each row. A drone launched before <b id="since">2026</b> or a source URL that never came back from a search gets the row dropped. Too few rows means <b>no publish</b>.</p></div>
+<div class="step"><h2>Publish</h2><p>It merges with last week's table to keep <b>first seen</b> dates, then GitHub Actions commits <b>drones.json</b> and this page updates.</p></div>
+</div>
+<div class="run" id="run"></div>
+</div></section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,input:focus-visible,th button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input[type=search]{flex:1 1 220px;max-width:340px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 10px}
+th button{all:unset;cursor:pointer}th button::after{content:" ↕";opacity:.4}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.nm{font-weight:600}td.nm small{display:block;font-weight:400;color:var(--mut)}
+td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cat{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;white-space:nowrap}
+.new{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:var(--new);border:1px solid currentColor;border-radius:4px;padding:0 5px;vertical-align:2px}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+@media(max-width:760px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px;white-space:normal}.stack td.nm{padding-inline-start:0;font-size:17px}.stack td.nm::before{display:none}}
+</style>
+<main class="band"><div class="in">
+<div class="ctl" role="group" aria-label="Filter by category" id="chips"></div>
+<div class="ctl"><input type="search" id="q" placeholder="Search drones, makers, specs" aria-label="Search the table"><span id="count" style="color:var(--mut);font-size:14px"></span></div>
+<table class="stack" id="t">
+<thead><tr><th><button data-k="name">Drone</button></th><th><button data-k="category">Category</button></th><th><button data-k="announced">Launched</button></th><th><button data-k="stage">Stage</button></th><th>Headline specs</th><th>Why it's talked about</th><th>Source</th></tr></thead>
+<tbody id="rows"><tr><td colspan="7" class="empty">Loading the latest run…</td></tr></tbody>
+</table>
+</div></main>
+
+<style>
+.notes{background:var(--soft);border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols h2{font-size:22px;margin-bottom:8px}.cols p,.cols li{font-size:15px;color:var(--mut)}.cols ul{padding-left:18px;margin:0}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band notes"><div class="in cols">
+<div><h2>Why the design looks like this</h2><p>The model researches freely, but it can only publish through a typed tool, and code makes the final call. The agent's output is treated as untrusted. This page renders every field as plain text and only links to <code>https</code> sources.</p></div>
+<div><h2>Guardrails</h2><ul><li>Search cap per run, plus a $10 per 1,000 searches fee shown above</li><li>Only drones first launched in 2026 or later, enforced in code, not just in the prompt</li><li>Every source must come from the agent's own search results</li><li>Schema, category and date checks, with duplicates removed</li><li>A failed run leaves last week's table in place</li><li>Unit tests run before every agent run</li></ul></div>
+<div><h2>Stack</h2><p>Python, the Anthropic SDK, Claude's web search tool, GitHub Actions on a weekly schedule, and a static GitHub Pages site. Source: <a href="https://github.com/venkata-agentic/venkata-agentic.github.io/tree/main/agent">agent/</a> and <a href="https://github.com/venkata-agentic/venkata-agentic.github.io/blob/main/.github/workflows/drone-watch.yml">the workflow</a>.</p></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\/[^\s"<>]+$/.test(String(u||""))?u:null;
+let data=[],cat="All",sortK="announced",dir=-1;
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const rows=data.filter(d=>(cat==="All"||d.category===cat)&&(!q||[d.name,d.maker,d.key_specs,d.why_trending,d.category,d.stage].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>String(a[sortK]).localeCompare(String(b[sortK]))*dir);
+  $("count").textContent=rows.length+" of "+data.length+" drones";
+  $("rows").innerHTML=rows.length?rows.map(d=>{const u=safeUrl(d.source_url);return '<tr><td class="nm" data-l="Drone">'+esc(d.name)+(d.is_new?'<span class="new">New</span>':'')+'<small>'+esc(d.maker)+'</small></td><td data-l="Category"><span class="cat">'+esc(d.category)+'</span></td><td class="dt" data-l="Launched">'+esc(d.announced)+'</td><td data-l="Stage">'+esc(d.stage)+'</td><td data-l="Specs">'+esc(d.key_specs)+'</td><td data-l="Why">'+esc(d.why_trending)+'</td><td data-l="Source">'+(u?'<a href="'+esc(u)+'" rel="noopener nofollow">'+esc(d.source_name||"Source")+'</a>':esc(d.source_name))+'</td></tr>'}).join(""):'<tr><td colspan="7" class="empty">No drones match.</td></tr>';
+}
+function chips(){const cats=["All",...new Set(data.map(d=>d.category))];$("chips").innerHTML=cats.map(c=>'<button class="chip" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>').join("")}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.textContent;chips();render()});
+$("q").addEventListener("input",render);
+document.querySelector("thead").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k;dir=k===sortK?-dir:(k==="announced"?-1:1);sortK=k;render()});
+fetch("drones.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+  data=Array.isArray(j.drones)?j.drones:[];
+  $("seed").hidden=!/^seed/i.test(j.model||"");
+  $("summary").textContent=j.summary||"";if(j.launched_since)$("since").textContent=String(j.launched_since).slice(0,4);
+  const r=j.run||{},when=j.generated_at?new Date(j.generated_at):null;
+  $("run").innerHTML=[["Last run",when&&!isNaN(when)?when.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"—"],["Model",j.model],["Web searches",r.web_searches],["Search fees","$"+Number(r.search_fee_usd||0).toFixed(2)],["Tokens in / out",(r.input_tokens||0).toLocaleString()+" / "+(r.output_tokens||0).toLocaleString()],["Drones",data.length]].map(([k,v])=>'<span>'+esc(k)+': <b>'+esc(v??"—")+'</b></span>').join("");
+  chips();render();
+}).catch(()=>{$("rows").innerHTML='<tr><td colspan="7" class="empty">Could not load drones.json. Open this page through GitHub Pages or a local web server.</td></tr>'});
+}
+</script>
+</body>
+</html>
