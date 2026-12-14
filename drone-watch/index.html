@@ -2,133 +2,240 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Drone Watch agent</title>
-<meta name="claude:search" content="Drone Watch: a weekly table of the most talked-about drones, researched and published by a Claude agent with web search. Only drones first launched in 2026 or later are listed. Filter by category, search and sort the table, follow each row to its source, and see how the four-step agent pipeline (research, structure, validate, publish) works along with its latest run stats.">
-<meta name="description" content="A weekly table of the most talked-about drones, researched by a Claude agent with web search and published by GitHub Actions.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Watch | Venkata Pedereddla</title>
+<meta name="description" content="A weekly table of the most talked-about drones first launched in 2026 or later, researched by a Claude agent with web search and published by GitHub Actions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm engineering briefing — the agent's work shown plainly, then the result.
-   IDEA: a flight-ops status board: a pipeline strip on top, a departures-style table below.
-   PICTURE: the four-stage pipeline with the live run numbers, then the table itself.
-   COLOUR and TYPE: white / deep ink, one sky blue, one signal orange for "new"; IBM Plex Sans + Condensed.
-   LAYOUT: header → pipeline band → controls → table → how-it-works notes; table stacks on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1218);--soft:light-dark(#f3f6fa,#161c25);--ink:light-dark(#121821,#e7ecf3);--mut:light-dark(#5a6677,#9aa7b8);--line:light-dark(#dde3eb,#283140);--blue:light-dark(#1560bd,#6aa8ff);--new:light-dark(#c2410c,#ff9a5c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-a{color:var(--blue)}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
-.scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  /* Same tokens, type and section pattern as the home page (see CLAUDE.md). */
+  :root {
+    --paper: #F3F5F7;
+    --ink: #1C2433;
+    --muted: #5B6576;
+    --rule: #D5DAE1;
+    --link: #3346C9;
+    --done: #2F7A4D;
+    --doing: #A86A12;
+    --next: #8A93A3;
+    --trace-bg: #1C2433;
+    --trace-ink: #DCE3EC;
+    --measure: 66ch;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 100; font-size: 1.0625rem; line-height: 1.6; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  header.hero { padding: 64px 0 48px; }
+  .name { font-weight: 600; margin: 0 0 28px; color: var(--muted); }
+  h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); max-width: 22ch; line-height: 1.02; font-weight: 800; font-variation-settings: "wdth" 70; letter-spacing: -0.01em; margin: 0 0 24px; }
+  .summary { font-size: 1.25rem; font-weight: 600; line-height: 1.4; max-width: 60ch; margin: 0 0 16px; }
+  p { margin: 0 0 16px; max-width: var(--measure); }
+  .starter { max-width: 60ch; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; }
+  .boundary { font-weight: 700; font-size: 1.15rem; border-left: 4px solid var(--doing); padding-left: 16px; margin: 24px 0 0; max-width: 60ch; }
+
+  main section { padding: 56px 0; border-top: 1px solid var(--rule); }
+  .sec { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+  .sec.full { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  col.c-spec { width: 22%; } col.c-why { width: 30%; }
+  h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-variation-settings: "wdth" 80; margin: 0; }
+  h4 { font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
+
+  /* The run panel: the page's one dark block, like the home page trace */
+  .run { margin: 0 0 8px; background: var(--trace-bg); color: var(--trace-ink); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.86rem; line-height: 1.75; padding: 22px 26px; border-radius: 10px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 24px; max-width: 680px; }
+  .run dt { color: #8FA3BF; }
+  .run dd { margin: 0; overflow-wrap: anywhere; }
+  .run .ok { color: #7BD39A; }
+  .run-cap { font-size: 0.9rem; color: var(--muted); margin-top: 12px; }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
+  ol.steps li { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps b { font-weight: 700; }
+  ul.rules { margin: 0 0 16px; padding-left: 1.2em; max-width: var(--measure); }
+  ul.rules li { margin-bottom: 6px; }
+
+  .ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .chip { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rule); background: #fff; color: var(--ink); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .chip[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  input[type=search] { flex: 1 1 220px; max-width: 340px; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--rule); background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+  .count { color: var(--muted); font-size: 0.9rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th { text-align: start; font-weight: 700; font-size: 0.9rem; color: var(--muted); border-bottom: 2px solid var(--ink); padding: 8px 10px 8px 0; }
+  th button { all: unset; cursor: pointer; }
+  th button::after { content: " ↕"; opacity: .4; }
+  th button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  td { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td.nm { font-weight: 700; }
+  td.nm small { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+  td.dt { white-space: nowrap; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.85rem; }
+  .stage { font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+  .stage::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: currentColor; }
+  .st-ship { color: var(--done); } .st-early { color: var(--doing); } .st-proto { color: var(--next); }
+  .new { display: inline-block; margin-left: 6px; font-size: 0.75rem; font-weight: 700; color: var(--doing); border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; vertical-align: 2px; }
+  .empty { padding: 28px 0; color: var(--muted); }
+
+  footer { padding: 40px 0 64px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 860px) {
+    header.hero { padding: 48px 0 40px; }
+    .sec { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  }
+  @media (max-width: 760px) {
+    .stack thead, .stack colgroup { display: none; }
+    .stack, .stack tbody { display: block; width: 100%; }
+    .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--rule); }
+    .stack td { display: flow-root; border: 0; padding: 3px 0 3px 6.5rem; }
+    .stack td::before { content: attr(data-l); float: left; width: 6rem; margin-left: -6.5rem; color: var(--muted); font-family: "Archivo", system-ui, sans-serif; font-size: 0.85rem; line-height: 1.6rem; }
+    .stack td.nm { padding-left: 0; font-size: 1.1rem; }
+    .stack td.nm::before { display: none; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 20px; }
+    ol.steps li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .run { grid-template-columns: minmax(0, 1fr); font-size: 0.78rem; padding: 18px; }
+    .run dd { margin-bottom: 6px; }
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<style>
-header .crumb{font-size:14px;color:var(--mut);margin-bottom:14px}
-header h1{font-size:clamp(34px,5.5vw,52px)}
-header .lede{font-size:18px;max-width:68ch;margin:12px 0 0;color:var(--mut)}
-#summary{font-size:17px;max-width:72ch;margin:18px 0 0}
-#seed{max-width:72ch;margin:18px 0 0;padding-left:14px;border-left:4px solid var(--new)}
-</style>
-<header class="band"><div class="in">
-<div class="crumb"><a href="../">← Venkata Pedereddla</a> · Agent projects</div>
-<h1>Drone Watch: the most talked-about drones, refreshed weekly by a Claude agent</h1>
-<p class="lede">Every Monday, a GitHub Action runs a Claude agent that searches the web, picks the drones getting the most attention, checks its own work and updates this table. Only current-generation drones first launched in 2026 or later make the list, so no legacy models.</p>
-<p id="seed" hidden><b>Starter table.</b> This first version was researched by hand using Claude with web search. The agent's first automatic run will replace it.</p>
-<p id="summary"></p>
-</div></header>
+  <header class="hero">
+    <p class="name"><a href="../">Venkata Pedereddla</a> · Projects</p>
+    <h1>Drone Watch: this week's most talked-about new drones</h1>
+    <p class="summary">An AI agent that researches drone news every week and publishes only what it can source.</p>
+    <p>Every Monday a GitHub Action runs a Claude agent. It searches the web, picks the drones getting the most attention, checks its own work and updates the table below. Only current-generation drones first launched in <span id="since">2026</span> or later are listed.</p>
+    <p id="digest"></p>
+    <p class="starter" id="seed" hidden><b>Starter table.</b> This first version was researched by hand using Claude with web search. The agent's first automatic run will replace it.</p>
+    <p class="boundary">It can search and summarize on its own. It cannot publish a row it can't source.<br>That check is in code, not in the prompt.</p>
+  </header>
 
-<style>
-.pipe{background:var(--soft);border-block:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.step{position:relative;padding:18px 22px 18px 0}
-.step+.step{padding-left:22px;border-left:1px solid var(--line)}
-.step h2{font-size:22px;display:flex;align-items:center;gap:10px}
-.step h2::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--bg);display:grid;place-items:center;font-size:16px}
-.step p{margin:8px 0 0;font-size:15px;color:var(--mut)}
-.step b{color:var(--ink);font-weight:600;white-space:nowrap}
-.run{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
-.run span b{color:var(--ink);font-weight:600}
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){padding-left:0;border-left:0}.step:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}.step,.step+.step{padding-left:0;border-left:0}.step+.step{border-top:1px solid var(--line)}}
-</style>
-<section class="band pipe" aria-label="How the agent works"><div class="in">
-<div class="steps">
-<div class="step"><h2>Research</h2><p>Claude uses the server-side <b>web_search</b> tool, capped at <b id="cap">8</b> searches, and the agent records every URL it reads.</p></div>
-<div class="step"><h2>Structure</h2><p>A second call forces a <b>tool call</b> with a strict JSON schema: name, maker, category, date, specs, reason, source.</p></div>
-<div class="step"><h2>Validate</h2><p>Plain Python checks each row. A drone launched before <b id="since">2026</b> or a source URL that never came back from a search gets the row dropped. Too few rows means <b>no publish</b>.</p></div>
-<div class="step"><h2>Publish</h2><p>It merges with last week's table to keep <b>first seen</b> dates, then GitHub Actions commits <b>drones.json</b> and this page updates.</p></div>
+  <main>
+    <section aria-labelledby="h-table">
+      <div class="sec full">
+        <h2 id="h-table">This week's table</h2>
+        <div class="body">
+          <div class="ctl" role="group" aria-label="Filter by category" id="chips"></div>
+          <div class="ctl"><input type="search" id="q" placeholder="Search drones, makers, specs" aria-label="Search the table"><span class="count" id="count"></span></div>
+          <table class="stack">
+            <colgroup><col><col><col><col><col class="c-spec"><col class="c-why"><col></colgroup>
+            <thead><tr><th><button data-k="name">Drone</button></th><th><button data-k="category">Category</button></th><th><button data-k="announced">Launched</button></th><th><button data-k="stage">Stage</button></th><th>Headline specs</th><th>Why it's talked about</th><th>Source</th></tr></thead>
+            <tbody id="rows"><tr><td colspan="7" class="empty">Loading the latest run…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-run">
+      <div class="sec">
+        <h2 id="h-run">Latest run</h2>
+        <div class="body">
+          <dl class="run" id="run"><dt>run</dt><dd>loading…</dd></dl>
+          <p class="run-cap">Figures come from the run itself and are saved with the data in <code>drones.json</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-how">
+      <div class="sec">
+        <h2 id="h-how">How it works</h2>
+        <div class="body">
+          <ol class="steps" aria-label="Agent pipeline, in order">
+            <li><b>Research</b><span>Claude uses the server-side <code>web_search</code> tool, capped at 8 searches a run, and the agent records every URL the searches return.</span></li>
+            <li><b>Structure</b><span>A second call forces one tool call with a strict JSON schema: drone, maker, category, launch date, stage, specs, reason and source.</span></li>
+            <li><b>Validate</b><span>Plain Python checks every row. A drone launched before the cut-off, a source the searches never returned, or a bad field drops the row. Too few rows means nothing is published.</span></li>
+            <li><b>Publish</b><span>The agent merges with last week's table to keep first-seen dates, and the workflow commits <code>drones.json</code>. This page renders it.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-guard">
+      <div class="sec">
+        <h2 id="h-guard">Guardrails</h2>
+        <div class="body">
+          <ul class="rules">
+            <li>Only drones first launched in 2026 or later. The prompt asks for this, and code enforces it.</li>
+            <li>Every source must be a page the agent's own searches returned, which blocks invented links.</li>
+            <li>Schema, category, stage and date checks, with duplicates removed.</li>
+            <li>A failed run publishes nothing, and last week's table stays up.</li>
+            <li>Unit tests on the guardrails run before every agent run.</li>
+            <li>The agent's text is untrusted: this page shows it as plain text and links only to https sources.</li>
+          </ul>
+          <p>Source: <a href="https://github.com/venkata-agentic/venkata-agentic.github.io/tree/main/agent">agent/</a> and <a href="https://github.com/venkata-agentic/venkata-agentic.github.io/blob/main/.github/workflows/drone-watch.yml">the workflow</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with Claude, the Anthropic API and GitHub Actions. Hosted on GitHub Pages. <a href="../">Back to the build log</a>.</p>
+  </footer>
+
 </div>
-<div class="run" id="run"></div>
-</div></section>
-
-<style>
-.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
-.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip:focus-visible,input:focus-visible,th button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-input[type=search]{flex:1 1 220px;max-width:340px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:start;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 10px}
-th button{all:unset;cursor:pointer}th button::after{content:" ↕";opacity:.4}
-td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-td.nm{font-weight:600}td.nm small{display:block;font-weight:400;color:var(--mut)}
-td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
-.cat{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;white-space:nowrap}
-.new{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:var(--new);border:1px solid currentColor;border-radius:4px;padding:0 5px;vertical-align:2px}
-.empty{padding:30px;text-align:center;color:var(--mut)}
-@media(max-width:760px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px;white-space:normal}.stack td.nm{padding-inline-start:0;font-size:17px}.stack td.nm::before{display:none}}
-</style>
-<main class="band"><div class="in">
-<div class="ctl" role="group" aria-label="Filter by category" id="chips"></div>
-<div class="ctl"><input type="search" id="q" placeholder="Search drones, makers, specs" aria-label="Search the table"><span id="count" style="color:var(--mut);font-size:14px"></span></div>
-<table class="stack" id="t">
-<thead><tr><th><button data-k="name">Drone</button></th><th><button data-k="category">Category</button></th><th><button data-k="announced">Launched</button></th><th><button data-k="stage">Stage</button></th><th>Headline specs</th><th>Why it's talked about</th><th>Source</th></tr></thead>
-<tbody id="rows"><tr><td colspan="7" class="empty">Loading the latest run…</td></tr></tbody>
-</table>
-</div></main>
-
-<style>
-.notes{background:var(--soft);border-top:1px solid var(--line)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.cols h2{font-size:22px;margin-bottom:8px}.cols p,.cols li{font-size:15px;color:var(--mut)}.cols ul{padding-left:18px;margin:0}
-@media(max-width:860px){.cols{grid-template-columns:1fr}}
-</style>
-<section class="band notes"><div class="in cols">
-<div><h2>Why the design looks like this</h2><p>The model researches freely, but it can only publish through a typed tool, and code makes the final call. The agent's output is treated as untrusted. This page renders every field as plain text and only links to <code>https</code> sources.</p></div>
-<div><h2>Guardrails</h2><ul><li>Search cap per run, plus a $10 per 1,000 searches fee shown above</li><li>Only drones first launched in 2026 or later, enforced in code, not just in the prompt</li><li>Every source must come from the agent's own search results</li><li>Schema, category and date checks, with duplicates removed</li><li>A failed run leaves last week's table in place</li><li>Unit tests run before every agent run</li></ul></div>
-<div><h2>Stack</h2><p>Python, the Anthropic SDK, Claude's web search tool, GitHub Actions on a weekly schedule, and a static GitHub Pages site. Source: <a href="https://github.com/venkata-agentic/venkata-agentic.github.io/tree/main/agent">agent/</a> and <a href="https://github.com/venkata-agentic/venkata-agentic.github.io/blob/main/.github/workflows/drone-watch.yml">the workflow</a>.</p></div>
-</div></section>
-
 <script>
 {
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeUrl=u=>/^https:\/\/[^\s"<>]+$/.test(String(u||""))?u:null;
-let data=[],cat="All",sortK="announced",dir=-1;
-function render(){
-  const q=$("q").value.trim().toLowerCase();
-  const rows=data.filter(d=>(cat==="All"||d.category===cat)&&(!q||[d.name,d.maker,d.key_specs,d.why_trending,d.category,d.stage].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>String(a[sortK]).localeCompare(String(b[sortK]))*dir);
-  $("count").textContent=rows.length+" of "+data.length+" drones";
-  $("rows").innerHTML=rows.length?rows.map(d=>{const u=safeUrl(d.source_url);return '<tr><td class="nm" data-l="Drone">'+esc(d.name)+(d.is_new?'<span class="new">New</span>':'')+'<small>'+esc(d.maker)+'</small></td><td data-l="Category"><span class="cat">'+esc(d.category)+'</span></td><td class="dt" data-l="Launched">'+esc(d.announced)+'</td><td data-l="Stage">'+esc(d.stage)+'</td><td data-l="Specs">'+esc(d.key_specs)+'</td><td data-l="Why">'+esc(d.why_trending)+'</td><td data-l="Source">'+(u?'<a href="'+esc(u)+'" rel="noopener nofollow">'+esc(d.source_name||"Source")+'</a>':esc(d.source_name))+'</td></tr>'}).join(""):'<tr><td colspan="7" class="empty">No drones match.</td></tr>';
-}
-function chips(){const cats=["All",...new Set(data.map(d=>d.category))];$("chips").innerHTML=cats.map(c=>'<button class="chip" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>').join("")}
-$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.textContent;chips();render()});
-$("q").addEventListener("input",render);
-document.querySelector("thead").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k;dir=k===sortK?-dir:(k==="announced"?-1:1);sortK=k;render()});
-fetch("drones.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
-  data=Array.isArray(j.drones)?j.drones:[];
-  $("seed").hidden=!/^seed/i.test(j.model||"");
-  $("summary").textContent=j.summary||"";if(j.launched_since)$("since").textContent=String(j.launched_since).slice(0,4);
-  const r=j.run||{},when=j.generated_at?new Date(j.generated_at):null;
-  $("run").innerHTML=[["Last run",when&&!isNaN(when)?when.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"—"],["Model",j.model],["Web searches",r.web_searches],["Search fees","$"+Number(r.search_fee_usd||0).toFixed(2)],["Tokens in / out",(r.input_tokens||0).toLocaleString()+" / "+(r.output_tokens||0).toLocaleString()],["Drones",data.length]].map(([k,v])=>'<span>'+esc(k)+': <b>'+esc(v??"—")+'</b></span>').join("");
-  chips();render();
-}).catch(()=>{$("rows").innerHTML='<tr><td colspan="7" class="empty">Could not load drones.json. Open this page through GitHub Pages or a local web server.</td></tr>'});
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = u => /^https:\/\/[^\s"<>]+$/.test(String(u || "")) ? u : null;
+  const stageClass = s => /ship|service/i.test(s) ? "st-ship" : /early|pre-order/i.test(s) ? "st-early" : "st-proto";
+  const num = v => (v === null || v === undefined) ? "—" : Number(v).toLocaleString();
+  let data = [], cat = "All", sortK = "announced", dir = -1;
+
+  function render() {
+    const q = $("q").value.trim().toLowerCase();
+    const rows = data
+      .filter(d => (cat === "All" || d.category === cat) && (!q || [d.name, d.maker, d.key_specs, d.why_trending, d.category, d.stage].join(" ").toLowerCase().includes(q)))
+      .sort((a, b) => String(a[sortK] ?? "").localeCompare(String(b[sortK] ?? "")) * dir);
+    $("count").textContent = rows.length + " of " + data.length + " drones";
+    $("rows").innerHTML = rows.length ? rows.map(d => {
+      const u = safeUrl(d.source_url);
+      return '<tr><td class="nm" data-l="Drone">' + esc(d.name) + (d.is_new ? '<span class="new">New</span>' : '') + '<small>' + esc(d.maker) + '</small></td>' +
+        '<td data-l="Category">' + esc(d.category) + '</td>' +
+        '<td class="dt" data-l="Launched">' + esc(d.announced) + '</td>' +
+        '<td data-l="Stage"><span class="stage ' + stageClass(d.stage) + '">' + esc(d.stage) + '</span></td>' +
+        '<td data-l="Specs">' + esc(d.key_specs) + '</td>' +
+        '<td data-l="Why">' + esc(d.why_trending) + '</td>' +
+        '<td data-l="Source">' + (u ? '<a href="' + esc(u) + '" rel="noopener nofollow">' + esc(d.source_name || "Source") + '</a>' : esc(d.source_name)) + '</td></tr>';
+    }).join("") : '<tr><td colspan="7" class="empty">No drones match.</td></tr>';
+  }
+  function chips() {
+    const cats = ["All", ...new Set(data.map(d => d.category))];
+    $("chips").innerHTML = cats.map(c => '<button class="chip" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>').join("");
+  }
+  $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; cat = b.textContent; chips(); render(); });
+  $("q").addEventListener("input", render);
+  document.querySelector("thead").addEventListener("click", e => {
+    const b = e.target.closest("button[data-k]"); if (!b) return;
+    const k = b.dataset.k; dir = k === sortK ? -dir : (k === "announced" ? -1 : 1); sortK = k; render();
+  });
+
+  fetch("drones.json", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => {
+      data = Array.isArray(j.drones) ? j.drones : [];
+      $("digest").textContent = j.summary || "";
+      $("seed").hidden = !/^seed/i.test(j.model || "");
+      if (j.launched_since) $("since").textContent = String(j.launched_since).slice(0, 4);
+      const r = j.run || {}, when = j.generated_at ? new Date(j.generated_at) : null;
+      const fee = (r.search_fee_usd === null || r.search_fee_usd === undefined) ? "—" : "$" + Number(r.search_fee_usd).toFixed(2);
+      $("run").innerHTML = [
+        ["run", when && !isNaN(when) ? when.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "—"],
+        ["model", j.model],
+        ["searches", num(r.web_searches)],
+        ["search fees", fee],
+        ["tokens", num(r.input_tokens) + " in / " + num(r.output_tokens) + " out"],
+        ["published", data.length + " drones"]
+      ].map(([k, v]) => '<dt>' + esc(k) + '</dt><dd' + (k === "published" ? ' class="ok"' : '') + '>' + esc(v ?? "—") + '</dd>').join("");
+      chips(); render();
+    })
+    .catch(() => { $("rows").innerHTML = '<tr><td colspan="7" class="empty">Could not load drones.json. Open this page through GitHub Pages or a local web server.</td></tr>'; });
 }
 </script>
 </body>

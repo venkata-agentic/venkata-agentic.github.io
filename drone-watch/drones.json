@@ -1,12 +1,12 @@
 {
   "generated_at": "2026-12-13T19:30:00Z",
-  "model": "seed run (Claude with web search, by hand)",
-  "summary": "Only drones first launched or unveiled in 2026 are listed. Defense leads late-2026 news: a Chinese loyal-wingman drone, US long-range strike drones and new interceptors. On the civil side, Skydio's first fixed-wing drone and DJI's two new 2026 consumer lines get the most attention.",
+  "model": "Seed: one manual run, not the scheduled agent",
+  "summary": "Defense leads late-2026 news: a Chinese loyal-wingman drone, US long-range strike drones and new interceptors. On the civil side, Skydio's first fixed-wing drone and DJI's two new 2026 consumer lines get the most attention.",
   "run": {
-    "input_tokens": 0,
-    "output_tokens": 0,
+    "input_tokens": null,
+    "output_tokens": null,
     "web_searches": 6,
-    "search_fee_usd": 0.06
+    "search_fee_usd": null
   },
   "drones": [
     {

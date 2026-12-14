@@ -24,6 +24,8 @@ There is no build or lint step. Open `index.html` in a browser to preview; `dron
 
 - `.github/workflows/drone-watch.yml` runs `agent/drone_agent.py` every Monday and commits `drone-watch/drones.json` to `main`. It needs the `ANTHROPIC_API_KEY` repo secret, bills that key, and skips the agent if the secret is missing.
 - The "Starter table" note on the page shows only while `model` in `drones.json` starts with "seed". After the first automatic run, update the Drone Watch milestones on the home page.
+- `drone-watch/index.html` uses the home page's tokens, fonts (Archivo, JetBrains Mono) and section pattern. Its script treats everything in `drones.json` as untrusted text and links only to `https` sources.
+- The agent owns `drones.json`; don't hand-edit it. In the seed, token counts and fees are `null`, shown as "—", because those searches weren't billed through the API key. Never fill run figures with guesses.
 
 ## Content that must stay in sync
 
