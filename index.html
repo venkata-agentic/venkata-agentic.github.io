@@ -126,6 +126,12 @@
   .log dt { font-weight: 600; color: var(--muted); }
   .log dd { margin: 0; }
 
+  /* Notes: dated write-ups, newest first */
+  .note { max-width: var(--measure); padding: 0 0 28px; margin: 0 0 28px; border-bottom: 1px solid var(--rule); }
+  .note:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .note time { display: block; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .note h3 { margin-bottom: 12px; }
+
   .creds { columns: 2; column-gap: 40px; margin: 0; padding-left: 1.2em; max-width: var(--measure); }
   .creds li { margin-bottom: 6px; break-inside: avoid; }
 
@@ -164,6 +170,7 @@
     </div>
     <ul class="links">
       <li><a href="#jobpilot">View JobPilot</a></li>
+      <li><a href="#h-notes">Notes</a></li>
       <li><a href="https://github.com/venkata-agentic">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/venkatapedereddla">LinkedIn</a></li>
     </ul>
@@ -236,6 +243,36 @@
           <dl class="log">
             <div><dt>Dec 11, 2026</dt><dd>Latest scheduled run: 31 searches, 16 detail lookups, 9 roles saved, nothing submitted. Six more promising roles couldn't be read in full, so the agent listed them for me to check by hand instead of saving them.</dd></div>
           </dl>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-notes">
+      <div class="sec">
+        <h2 id="h-notes">Notes</h2>
+        <div class="body">
+          <article class="note" aria-labelledby="h-note-lessons">
+            <time datetime="2026-12-19">Dec 19, 2026</time>
+            <h3 id="h-note-lessons">What the first runs taught me</h3>
+            <ul class="rules">
+              <li><strong>Incomplete data gets flagged, not filled in.</strong> On Dec 11, six promising postings couldn't be read in full. Instead of saving half-records, the agent listed them for me to check by hand.</li>
+              <li><strong>Context is the real cost.</strong> That run used 3.48M tokens, mostly the agent re-reading its own cached context. As the agent grows, how much it re-reads matters more than how much it writes.</li>
+              <li><strong>Know which steps cost money.</strong> The daily run is covered by my Claude Pro plan, but the posting parser calls the Anthropic API directly. I check every run for paid API use before calling it free.</li>
+              <li><strong>Structure before judgment.</strong> I'm building the parser before the fit scorer, so every posting becomes a validated record and the scorer can be measured against my own labels rather than its own opinion.</li>
+            </ul>
+          </article>
+          <article class="note" aria-labelledby="h-note-guardrails">
+            <time datetime="2026-12-19">Dec 19, 2026</time>
+            <h3 id="h-note-guardrails">Designing guardrails for an unattended agent</h3>
+            <p>JobPilot runs on a schedule with nobody watching, so I designed its limits before its features.</p>
+            <ul class="rules">
+              <li><strong>Least privilege by default.</strong> It can write to one approved folder. Every other tool is denied, so a mistake stays contained.</li>
+              <li><strong>No tool for irreversible actions.</strong> Applying for a job has consequences, so the agent has no way to submit. When the apply step arrives, each submission will need my approval.</li>
+              <li><strong>Judgment comes back to a human.</strong> Questions like work authorization are returned marked "needs my answer" instead of being answered for me.</li>
+              <li><strong>Unknown stays unknown.</strong> A missing fact leaves an empty field, never a guess.</li>
+            </ul>
+            <p>These are the same principles I apply to enterprise agent programs: start read-only, put an approval gate in front of anything with side effects, and keep evidence of every run.</p>
+          </article>
         </div>
       </div>
     </section>

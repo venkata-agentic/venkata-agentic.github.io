@@ -19,6 +19,7 @@ There is no build, lint or test step. Open `index.html` in a browser to preview.
   - The animation, including the initial `opacity: 0`, must stay inside the `prefers-reduced-motion: no-preference` query so the text is visible without it.
 - **Milestones** (`ol.milestones`) are in build order, with status classes `s-done`, `s-doing` and `s-next`.
 - **The build log** (`dl.log`) shows only the latest entry. Replace it rather than adding to it.
+- **Notes** (`article.note` in the Notes section) are dated write-ups, newest first, each with a `<time>` and an `h3`. Unlike the build log, notes accumulate; don't replace them.
 
 ## Content that must stay in sync
 
