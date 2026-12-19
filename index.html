@@ -164,8 +164,9 @@
     <h1>I've spent two decades leading technology delivery. Today I'm exploring what happens when AI becomes part of the delivery team.</h1>
     <p class="tagline">Building practical AI agents, with the governance needed to trust them.</p>
     <div class="intro">
-      <p>I'm a technical program manager with 20+ years of experience spanning network engineering, enterprise transformation and delivery at IBM and Microsoft.</p>
-      <p>My focus now is turning AI from a tool people use into systems that do real work safely, transparently and under human control.</p>
+      <p>I'm a technical program manager with 20+ years of experience, from network engineering to enterprise transformation at IBM and Microsoft. Today I lead AI program delivery teams, taking agentic AI from proof of concept to governed production: MCP tool servers, evaluation gates, and agents that work alongside engineers.</p>
+      <p>I run my own delivery the same way. GitHub is the single source of truth, and GitHub Copilot works as a delivery agent with custom skills, drafting stories, status updates and acceptance checks while my team and I make the calls.</p>
+      <p>My focus is turning AI from a tool people use into systems that do real work safely, transparently and under human control, in the programs I lead and in the agents I build myself.</p>
       <p>This site is my public build log: the agents I build, the architecture behind them, the guardrails that constrain them, and what I learn along the way.</p>
     </div>
     <ul class="links">
@@ -203,14 +204,14 @@
           <p class="boundary">It can research on its own. It cannot apply.<br>That boundary is intentional.</p>
 
           <figure class="trace" aria-labelledby="trace-cap">
-<pre><span class="line"><span class="k">run</span>     2026-12-11 15:25   unattended, scheduled
+<pre><span class="line"><span class="k">run</span>     2026-12-19 00:16   unattended, scheduled
 </span><span class="line"><span class="k">read</span>    preferences.yaml  master_resume.md
 </span><span class="line"><span class="k">tool</span>    search_jobs        x31
-</span><span class="line"><span class="k">tool</span>    detail lookups     x16
-</span><span class="line"><span class="k">write</span>   jobs/inbox/        9 roles saved
+</span><span class="line"><span class="k">tool</span>    detail lookups     x28
+</span><span class="line"><span class="k">write</span>   jobs/inbox/        15 roles saved
 </span><span class="line"><span class="gate">gate</span>    submit             0 sent, by design
-</span><span class="line"><span class="k">report</span>  jobs/reports/2026-12-11.md
-</span><span class="line"><span class="ok">done</span>    exit 0             6 min 2 s</span></pre>
+</span><span class="line"><span class="k">report</span>  jobs/reports/2026-12-19.md
+</span><span class="line"><span class="ok">done</span>    exit 0             8 min 32 s</span></pre>
             <figcaption id="trace-cap">A recent run, condensed from the agent's log.</figcaption>
           </figure>
 
@@ -241,7 +242,7 @@
         <h2 id="h-log">Build log</h2>
         <div class="body">
           <dl class="log">
-            <div><dt>Dec 11, 2026</dt><dd>Latest scheduled run: 31 searches, 16 detail lookups, 9 roles saved, nothing submitted. Six more promising roles couldn't be read in full, so the agent listed them for me to check by hand instead of saving them.</dd></div>
+            <div><dt>Dec 19, 2026</dt><dd>Latest scheduled run: 31 searches, 28 detail lookups, 15 roles saved (the daily cap), nothing submitted. Eight roles came back without the right job description, so the agent listed them for me to check by hand. Runs completed every day through Dec 16; the Dec 17 and 18 runs were missed while my PC was asleep, so I rescheduled the task to wake the PC and catch up on a missed run as soon as it's back on.</dd></div>
           </dl>
         </div>
       </div>
@@ -297,10 +298,10 @@
   <footer>
     <h2 id="h-run">JobPilot's latest run</h2>
     <dl class="log" aria-labelledby="h-run">
-      <div><dt>Date</dt><dd>Dec 11, 2026</dd></div>
-      <div><dt>Model</dt><dd>Claude Opus 5.5 by Anthropic, through Claude Code</dd></div>
+      <div><dt>Date</dt><dd>Dec 19, 2026</dd></div>
+      <div><dt>Model</dt><dd>Claude by Anthropic, through Claude Code</dd></div>
+      <div><dt>Duration</dt><dd>8 min 32 s</dd></div>
       <div><dt>Plan</dt><dd>Claude Pro subscription</dd></div>
-      <div><dt>Tokens</dt><dd>3.48M, mostly the agent re-reading its own cached context</dd></div>
       <div><dt>MCP servers</dt><dd>2</dd></div>
       <div><dt>Paid API use</dt><dd>None. This run was covered by the Claude Pro plan, with no API charges.</dd></div>
     </dl>
