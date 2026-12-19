@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal site and public build log for Venkata Pedereddla, hosted on GitHub Pages as a user site (`venkata-agentic.github.io`). The whole site is `index.html`: inline CSS, no JavaScript, no dependencies except Google Fonts (Archivo, JetBrains Mono).
+Personal site and public build log for Venkata Pedereddla, hosted on GitHub Pages as a user site (`venkata-agentic.github.io`). The home page is `index.html`: inline CSS, no JavaScript, no dependencies except Google Fonts (Archivo, JetBrains Mono). The Drone Watch project adds its own page in `drone-watch/`, which does use JavaScript, and the agent that updates it in `agent/`.
 
-There is no build, lint or test step. Open `index.html` in a browser to preview. `main` is the only branch, so treat a push to it as a live deploy.
+There is no build or lint step. Open `index.html` in a browser to preview; `drone-watch/` needs a local web server because it loads `drones.json`. The agent's offline tests run with `python -m pytest agent/`. `main` is the only branch, so treat a push to it as a live deploy.
 
 ## Structure and conventions
 
@@ -20,6 +20,13 @@ There is no build, lint or test step. Open `index.html` in a browser to preview.
 - **Milestones** (`ol.milestones`) are in build order, with status classes `s-done`, `s-doing` and `s-next`.
 - **The build log** (`dl.log`) shows only the latest entry. Replace it rather than adding to it.
 - **Notes** (`article.note` in the Notes section) are dated write-ups, newest first, each with a `<time>` and an `h3`. Unlike the build log, notes accumulate; don't replace them.
+
+## Drone Watch
+
+- `.github/workflows/drone-watch.yml` runs `agent/drone_agent.py` every Monday and commits `drone-watch/drones.json` to `main`. It needs the `ANTHROPIC_API_KEY` repo secret, bills that key, and skips the agent if the secret is missing.
+- The "Starter table" note on the page shows only while `model` in `drones.json` starts with "seed". After the first automatic run, update the Drone Watch milestones on the home page.
+- `drone-watch/index.html` uses the home page's tokens, fonts (Archivo, JetBrains Mono) and section pattern. Its script treats everything in `drones.json` as untrusted text and links only to `https` sources.
+- The agent owns `drones.json`; don't hand-edit it. In the seed, token counts and fees are `null`, shown as "—", because those searches weren't billed through the API key. Never fill run figures with guesses.
 
 ## Content that must stay in sync
 

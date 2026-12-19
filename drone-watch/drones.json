@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-12-13T19:30:00Z",
+  "model": "Seed: one manual run, not the scheduled agent",
+  "summary": "Defense leads late-2026 news: a Chinese loyal-wingman drone, US long-range strike drones and new interceptors. On the civil side, Skydio's first fixed-wing drone and DJI's two new 2026 consumer lines get the most attention.",
+  "run": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "web_searches": 6,
+    "search_fee_usd": null
+  },
+  "drones": [
+    {
+      "name": "GJ-12 (two versions)",
+      "maker": "Chinese state aerospace industry",
+      "category": "Defense",
+      "announced": "2026-12-07",
+      "stage": "Prototype / testing",
+      "key_specs": "Stealth 'loyal wingman' design, shown in two distinct versions",
+      "why_trending": "Debuted at the Zhuhai air show as a drone meant to fly alongside crewed fighter jets.",
+      "source_url": "https://scmp.com/news/china/military/article/3377173/china-unveils-dual-versions-gj-12-stealth-drone-zhuhai-air-show",
+      "source_name": "South China Morning Post",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
+    {
+      "name": "BOMBARD",
+      "maker": "Vector",
+      "category": "Defense",
+      "announced": "2026-11-19",
+      "stage": "Prototype / testing",
+      "key_specs": "Pulse-jet, ground-launched; 1,100 km range; 50 kg payload",
+      "why_trending": "Pitched as a low-cost US-made long-range strike drone at the Axios Future of Defense Summit.",
+      "source_url": "https://www.armyrecognition.com/news/aerospace-news/2026/u-s-company-vector-introduces-bombard-long-range-strike-drone-with-1-100-km-range-for-deep-strike-missions",
+      "source_name": "Army Recognition",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
+    {
+      "name": "X-BAT",
+      "maker": "Shield AI",
+      "category": "Defense",
+      "announced": "2026-11-03",
+      "stage": "Prototype / testing",
+      "key_specs": "Jet-powered, tail-sitting VTOL multi-role combat drone",
+      "why_trending": "First full-scale prototype shown of one of the most ambitious 'fighter drone' concepts.",
+      "source_url": "https://www.twz.com/news-features/x-bat-vtol-fighter-drone-prototype-unveiled.md",
+      "source_name": "The War Zone",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
+    {
+      "name": "NextGen",
+      "maker": "General Atomics",
+      "category": "Defense",
+      "announced": "2026-10-30",
+      "stage": "Prototype / testing",
+      "key_specs": "Hybrid-electric flying wing; aiming for 60+ hours aloft",
+      "why_trending": "A new strike/recon flying wing from the maker of the Reaper, built around endurance.",
+      "source_url": "https://www.twz.com/news-features/general-atomics-developing-strike-recon-flying-wing-called-nextgen-that-uses-hybrid-electric-propulsion.md",
+      "source_name": "The War Zone",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
+    {
+      "name": "F10 Lightrunner",
+      "maker": "Skydio",
+      "category": "Public safety",
+      "announced": "2026-09-24",
+      "stage": "Pre-order / early access",
+      "key_specs": "Fixed-wing, up to 100 mph, 30-mile radius; launched and caught by a 5-bay robotic MegaDock",
+      "why_trending": "Skydio's first fixed-wing drone, aimed at drone-as-first-responder calls and long corridor inspections.",
+      "source_url": "https://dronelife.com/2026/09/29/skydio-unveils-f10-lightrunner-fixed-wing-drone-and-megadock-at-ascend-2026/",
+      "source_name": "DroneLife",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
+    {
+      "name": "Bandit",
+      "maker": "Neros",
+      "category": "Defense",
+      "announced": "2026",
+      "stage": "Prototype / testing",
+      "key_specs": "Interceptor family; over 300 km/h; 15 km range",
+      "why_trending": "Counter-drone interceptors from a US maker that was just offered a Pentagon loan of up to $450M.",
+      "source_url": "https://dealroom.co/news/178266-neros-unveils-bandit-interceptor-drones-flying-over-300-km-h-with-a-15-k",
+      "source_name": "Dealroom",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
+    {
+      "name": "Wingcopter 262",
+      "maker": "Wingcopter",
+      "category": "Defense",
+      "announced": "2026",
+      "stage": "Pre-order / early access",
+      "key_specs": "Tilt-rotor tactical eVTOL; about 6 hours endurance",
+      "why_trending": "Marks Wingcopter's pivot from humanitarian delivery into defense, built with Ukraine's TAF Industries.",
+      "source_url": "https://pickdrones.com/wingcopter-262-tactical-evtol-defense-2026",
+      "source_name": "PickDrones",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
+    {
+      "name": "Lito X1 / Lito 1",
+      "maker": "DJI",
+      "category": "Consumer",
+      "announced": "2026-04-23",
+      "stage": "Shipping",
+      "key_specs": "Beginner camera drones with omnidirectional obstacle sensing",
+      "why_trending": "An all-new DJI series; whether it can be sold in the US under the FCC Covered List is disputed.",
+      "source_url": "https://www.dji.com/de/media-center/announcements/dji-release-lito-x1-lito-1",
+      "source_name": "DJI",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
+    {
+      "name": "Avata 360",
+      "maker": "DJI",
+      "category": "Consumer",
+      "announced": "2026-03-26",
+      "stage": "Shipping",
+      "key_specs": "8K/60fps 360° FPV; 1-inch-equivalent sensors; O4+ video link",
+      "why_trending": "DJI's first 360° FPV drone, from £409 for the drone only.",
+      "source_url": "https://www.aap.com.au/aapreleases/cision20260326ae17715",
+      "source_name": "PR Newswire via AAP",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    }
+  ],
+  "launched_since": "2026-01-01"
+}
