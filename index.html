@@ -40,8 +40,8 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
   /* Hero */
-  header.hero { padding: 88px 0 64px; }
-  .name { font-weight: 600; margin: 0 0 28px; color: var(--muted); }
+  header.hero { padding: 28px 0 56px; }
+  .name { font-weight: 600; margin: 0 0 12px; color: var(--muted); line-height: 21px; }
   h1 {
     font-size: clamp(1.5rem, 2.9vw, 2.3rem);
     max-width: 56ch;
@@ -51,8 +51,10 @@
     letter-spacing: -0.01em;
     margin: 0 0 24px;
   }
-  .tagline { font-size: 1.3rem; font-weight: 600; color: var(--link); margin: 0 0 28px; max-width: 48ch; }
-  .intro { max-width: 62ch; margin-bottom: 28px; }
+  .tagline { font-size: 1.15rem; font-weight: 600; color: var(--link); margin: 0 0 14px; max-width: 72ch; }
+  @media (min-width: 861px) { .tagline { white-space: nowrap; max-width: none; } }
+  .intro { max-width: 74ch; margin-bottom: 18px; }
+  .intro p { margin-bottom: 12px; }
   .intro p { break-inside: avoid; }
   .story { font-size: 1.15rem; line-height: 1.55; margin-top: 20px; }
   .summary { font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
@@ -203,10 +205,10 @@
   #d8:checked ~ .viewport .track { transform: translateX(-700%); }
   @media (prefers-reduced-motion: no-preference) { .track { transition: transform 0.45s ease; } }
   header.hero { position: relative; }
-  .flags { position: absolute; top: 32px; right: 0; display: flex; gap: 10px; }
+  .flags { position: absolute; top: 28px; right: 0; display: flex; gap: 10px; }
   .flags svg { cursor: help; width: 42px; height: 21px; border-radius: 3px; box-shadow: 0 0 0 1px var(--rule); }
   .flags svg + svg { width: 32px; }
-  .xp { margin: 24px 0 24px; }
+  .xp { margin: 16px 0 18px; }
   ol.xpline { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; row-gap: 8px; }
   .xpline li { display: inline-block; line-height: 1.2; font-size: 0.85rem; font-weight: 600; color: var(--ink); white-space: nowrap; padding: 5px 12px 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.9); background: linear-gradient(180deg, #FFFFFF 0%, #EEF1F5 100%); box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 -1px 0 rgba(28,36,51,0.06) inset, 0 2px 6px rgba(28,36,51,0.10), 0 0 0 1px #E3E7EC; }
   .xpline li + li { margin-left: 26px; position: relative; }
@@ -256,8 +258,8 @@
     <p class="tagline">Building practical AI agents, with the governance needed to trust them.</p>
     <div class="intro">
       <p>I'm a technical program manager with 20+ years of experience, from network engineering to enterprise transformation at IBM and Microsoft. Today I lead AI program delivery teams, taking agentic AI from proof of concept to governed production: MCP tool servers, evaluation gates, and agents that work alongside engineers.</p>
-      <p>I run my own delivery the same way. GitHub is the single source of truth, and GitHub Copilot works as a delivery agent with custom skills, drafting stories, status updates and acceptance checks while my team and I make the calls.</p>
-      <p>My focus is turning AI from a tool people use into systems that do real work safely, transparently and under human control, in the programs I lead and in the agents I build myself.</p>
+      <p>I run an <strong>agentic delivery framework</strong>: GitHub is the single source of truth, and GitHub Copilot works as a delivery agent with custom skills, drafting stories, status updates and acceptance checks while my team and I make the calls.</p>
+      <p>I lead multiple workstreams building autonomous and semi-autonomous agents on a strong identity and gateway layer, and an <strong>agentic foundation</strong> where the harness plays the central role: a reusable runtime and platform every new agent builds on, with a governed <strong>MCP tool registry</strong>, policy and guardrails, and an <strong>observability layer</strong> for tracing, evaluation and monitoring.</p>
     </div>
     <ul class="links">
       <li><a href="#jobpilot">View JobPilot</a></li>
