@@ -139,6 +139,18 @@
   .career li { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 8px 0; }
   .career .yrs { color: var(--muted); }
 
+  /* Observability radar: phases run left to right on one line */
+  ol.radar { list-style: none; margin: 24px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  ol.radar li { position: relative; padding: 28px 20px 0 0; border-top: 2px solid var(--rule); }
+  ol.radar li::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 3px solid var(--done); }
+  ol.radar li.r-gov::before { border-color: var(--link); }
+  ol.radar li.r-now::before { border-color: var(--doing); background: var(--doing); }
+  .radar .when { display: block; font-weight: 600; color: var(--muted); font-size: 0.85rem; margin-bottom: 4px; }
+  .radar h3 { font-size: 1.15rem; margin: 0 0 8px; }
+  .radar p { font-size: 0.92rem; margin: 0 0 10px; }
+  .radar .k { font-weight: 600; color: var(--ink); }
+  .disclaimer { font-size: 0.82rem; color: var(--muted); max-width: var(--measure); }
+
   footer { padding: 40px 0 64px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
   footer h2 { font-size: 1.25rem; color: var(--ink); margin-bottom: 8px; }
   footer .log { margin-bottom: 28px; }
@@ -147,11 +159,13 @@
   @media (max-width: 860px) {
     header.hero { padding: 56px 0 48px; }
     .sec { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    ol.radar { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   }
   @media (max-width: 520px) {
     .wrap { padding: 0 20px; }
     ol.milestones li, .log div, .career li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .creds { columns: 1; }
+    ol.radar { grid-template-columns: minmax(0, 1fr); }
     .trace pre { font-size: 0.78rem; padding: 20px; }
   }
 </style>
@@ -171,6 +185,7 @@
     </div>
     <ul class="links">
       <li><a href="#jobpilot">View JobPilot</a></li>
+      <li><a href="#observability">Observability radar</a></li>
       <li><a href="#h-notes">Notes</a></li>
       <li><a href="https://github.com/venkata-agentic">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/venkatapedereddla">LinkedIn</a></li>
@@ -244,6 +259,46 @@
           <dl class="log">
             <div><dt>Dec 19, 2026</dt><dd>Latest scheduled run: 31 searches, 28 detail lookups, 15 roles saved (the daily cap), nothing submitted. Eight roles came back without the right job description, so the agent listed them for me to check by hand. Runs completed every day through Dec 16; the Dec 17 and 18 runs were missed while my PC was asleep, so I rescheduled the task to wake the PC and catch up on a missed run as soon as it's back on.</dd></div>
           </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="observability" aria-labelledby="h-obs">
+      <div class="sec">
+        <h2 id="h-obs">Observability radar</h2>
+        <div class="body">
+          <p>How I'd measure and govern agentic AI in production, read against how one observability platform's releases evolved from June to December 2026. Each phase pairs a concept with a metric I'd track and a control I'd set.</p>
+          <ol class="radar">
+            <li>
+              <span class="when">Jun – Jul 2026</span>
+              <h3>Visibility</h3>
+              <p>Tracing, alerts on any metric, charts and dashboards built from the data you already filter.</p>
+              <p><span class="k">Metric:</span> p95 latency, cost per trace, error rate.</p>
+              <p><span class="k">Control:</span> alert thresholds routed to on-call.</p>
+            </li>
+            <li>
+              <span class="when">Aug – Sep 2026</span>
+              <h3>Evaluation</h3>
+              <p>Judges cheap and fast enough to score every observation, backfills over past traffic, and experiment comparisons.</p>
+              <p><span class="k">Metric:</span> groundedness, hallucination rate, eval coverage.</p>
+              <p><span class="k">Control:</span> no release below the eval-gate thresholds.</p>
+            </li>
+            <li class="r-gov">
+              <span class="when">Oct – Nov 2026</span>
+              <h3>Governance</h3>
+              <p>One gateway for model calls with budgets and guardrails, versioned agent skills, scoped keys and read-access audit logs.</p>
+              <p><span class="k">Metric:</span> spend per user and model, budget burn.</p>
+              <p><span class="k">Control:</span> model access policies, scoped keys, audit trail.</p>
+            </li>
+            <li class="r-now">
+              <span class="when">Dec 2026</span>
+              <h3>Agent-native</h3>
+              <p>Evaluating whole agent trajectories, not just the final answer, and letting agents query metrics themselves.</p>
+              <p><span class="k">Metric:</span> task success, tool-call accuracy, cost per resolved task.</p>
+              <p><span class="k">Control:</span> trajectory evals as a promotion gate.</p>
+            </li>
+          </ol>
+          <p class="disclaimer">Independent summary of public Langfuse product updates; not affiliated with or endorsed by Langfuse. Analysis and metrics are my own.</p>
         </div>
       </div>
     </section>
