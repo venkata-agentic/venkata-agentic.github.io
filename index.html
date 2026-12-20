@@ -202,6 +202,25 @@
   #d7:checked ~ .viewport .track { transform: translateX(-600%); }
   #d8:checked ~ .viewport .track { transform: translateX(-700%); }
   @media (prefers-reduced-motion: no-preference) { .track { transition: transform 0.45s ease; } }
+  header.hero { position: relative; }
+  .flags { position: absolute; top: 32px; right: 0; display: flex; gap: 10px; }
+  .flags svg { width: 42px; height: 21px; border-radius: 3px; box-shadow: 0 0 0 1px var(--rule); }
+  .flags svg + svg { width: 32px; }
+  .xp { margin: 32px 0 28px; overflow-x: auto; }
+  ol.xpline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(120px, 1fr)); min-width: 720px; max-width: 880px; }
+  .xpline li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+  .xpline li::before { content: ""; position: absolute; top: 48px; left: 0; right: 0; height: 2px; background: var(--rule); z-index: 0; }
+  .xpline li:first-child::before { left: 50%; }
+  .xpline li:last-child::before { right: 50%; }
+  .xpline .badge { display: flex; align-items: center; justify-content: center; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0 10px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; font-weight: 600; font-size: 0.8rem; color: var(--ink); line-height: 1.2; }
+  .xpline .node { position: relative; z-index: 1; width: 14px; height: 14px; margin: 4px 0 6px; border-radius: 50%; background: var(--paper); border: 3px solid var(--next); }
+  .xpline .now .badge { border-color: var(--doing); box-shadow: 0 0 0 1px var(--doing); }
+  .xpline .now .node { border-color: var(--doing); background: var(--doing); }
+  .xpline .yrs { font-weight: 600; color: var(--ink); font-size: 0.78rem; }
+  .xpline .now .yrs { color: var(--doing); }
+  .xpline .dates { color: var(--muted); font-size: 0.72rem; }
+  @media (max-width: 520px) { .flags { top: 20px; } .flags svg { width: 34px; height: 17px; } .flags svg + svg { width: 26px; } }
+
   @media (max-width: 860px) { .cards { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { .slide { padding: 24px 18px 18px; } .s-title h3 { font-size: 1.6rem; margin-top: 24px; } }
 
@@ -230,8 +249,15 @@
 <div class="wrap">
 
   <header class="hero">
+    <div class="flags">
+      <svg viewBox="0 0 200 100" role="img" aria-label="Flag of Canada"><title>Canada</title><rect width="200" height="100" fill="#fff"/><rect width="50" height="100" fill="#D52B1E"/><rect x="150" width="50" height="100" fill="#D52B1E"/><path transform="translate(50 6) scale(1)" d="M50 8 L56 22 L64 18 L61 36 L73 26 L76 32 L86 30 L82 42 L90 46 L72 60 L74 68 L53 65 L53 82 L47 82 L47 65 L26 68 L28 60 L10 46 L18 42 L14 30 L24 32 L27 26 L39 36 L36 18 L44 22 Z" fill="#D52B1E"/></svg>
+      <svg viewBox="0 0 90 60" role="img" aria-label="Flag of India"><title>India</title><rect width="90" height="20" fill="#FF9933"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#138808"/><circle cx="45" cy="30" r="8.5" fill="none" stroke="#000080" stroke-width="1.2"/><g stroke="#000080" stroke-width="0.6"><line x1="45" y1="21" x2="45" y2="39" transform="rotate(0 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(15 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(30 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(45 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(60 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(75 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(90 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(105 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(120 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(135 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(150 45 30)"/><line x1="45" y1="21" x2="45" y2="39" transform="rotate(165 45 30)"/></g><circle cx="45" cy="30" r="1.6" fill="#000080"/></svg>
+    </div>
     <p class="name">Venkata Pedereddla, Halifax, Canada</p>
     <h1>Twenty years delivering technology, now I lead AI delivery teams that put agents to work, safely and measurably.</h1>
+    <div class="xp">
+      <ol class="xpline" aria-label="Career timeline, most recent first"><li class="now"><span class="badge">IBM</span><span class="node" aria-hidden="true"></span><span class="yrs">Current · 7+ yrs</span><span class="dates">2019–now</span></li><li><span class="badge">Microsoft</span><span class="node" aria-hidden="true"></span><span class="yrs">~2 yrs</span><span class="dates">2018–19</span></li><li><span class="badge">CtrlS Datacenters</span><span class="node" aria-hidden="true"></span><span class="yrs">6 mo</span><span class="dates">2017</span></li><li><span class="badge">HCL Tech</span><span class="node" aria-hidden="true"></span><span class="yrs">4+ yrs</span><span class="dates">2012–17</span></li><li><span class="badge">ACI Worldwide</span><span class="node" aria-hidden="true"></span><span class="yrs">2+ yrs</span><span class="dates">2010–12</span></li><li><span class="badge">Wipro</span><span class="node" aria-hidden="true"></span><span class="yrs">4+ yrs</span><span class="dates">2006–10</span></li></ol>
+    </div>
     <p class="tagline">Building practical AI agents, with the governance needed to trust them.</p>
     <div class="intro">
       <p>I'm a technical program manager with 20+ years of experience, from network engineering to enterprise transformation at IBM and Microsoft. Today I lead AI program delivery teams, taking agentic AI from proof of concept to governed production: MCP tool servers, evaluation gates, and agents that work alongside engineers.</p>
