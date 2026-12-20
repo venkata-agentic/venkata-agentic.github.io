@@ -43,8 +43,8 @@
   header.hero { padding: 88px 0 64px; }
   .name { font-weight: 600; margin: 0 0 28px; color: var(--muted); }
   h1 {
-    font-size: clamp(1.85rem, 4.3vw, 3.35rem);
-    max-width: 24ch;
+    font-size: clamp(1.5rem, 2.9vw, 2.3rem);
+    max-width: 56ch;
     line-height: 1.02;
     font-weight: 800;
     font-variation-settings: "wdth" 70;
@@ -208,13 +208,13 @@
   .flags svg + svg { width: 32px; }
   .xp { margin: 24px 0 24px; }
   ol.xpline { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; row-gap: 8px; }
-  .xpline li { display: flex; align-items: center; font-size: 0.82rem; white-space: nowrap; }
-  .xpline li + li::before { content: ""; width: 18px; height: 1px; background: var(--rule); margin: 0 6px; }
-  .xpline strong { font-weight: 600; color: var(--ink); padding: 3px 0 3px 9px; border: 1px solid #E3E7EC; border-right: 0; border-radius: 999px 0 0 999px; background: #fff; }
-  .xpline span { color: var(--muted); padding: 3px 9px 3px 5px; border: 1px solid #E3E7EC; border-left: 0; border-radius: 0 999px 999px 0; background: #fff; }
-  .xpline .now strong, .xpline .now span { border-color: #E9C98F; }
-  .xpline .now span { color: var(--doing); font-weight: 600; }
-  @media (max-width: 520px) { .flags { top: 20px; } .flags svg { width: 34px; height: 17px; } .flags svg + svg { width: 26px; } }
+  .xpline li { display: inline-block; line-height: 1.2; font-size: 0.85rem; font-weight: 600; color: var(--ink); white-space: nowrap; padding: 5px 12px 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.9); background: linear-gradient(180deg, #FFFFFF 0%, #EEF1F5 100%); box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 -1px 0 rgba(28,36,51,0.06) inset, 0 2px 6px rgba(28,36,51,0.10), 0 0 0 1px #E3E7EC; }
+  .xpline li + li { margin-left: 26px; position: relative; }
+  .xpline li + li::before { content: ""; position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(51,70,201,0.15), rgba(51,70,201,0.45), rgba(51,70,201,0.15)); box-shadow: 0 0 6px rgba(51,70,201,0.35); }
+  .xpline sup { font-size: 0.66rem; font-weight: 600; color: var(--muted); margin-left: 2px; vertical-align: super; line-height: 0; position: relative; top: -0.15em; }
+  .xpline .now { background: linear-gradient(180deg, #FFF8EC 0%, #FBE7C4 100%); box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 2px 8px rgba(168,106,18,0.25), 0 0 14px rgba(244,183,64,0.45), 0 0 0 1px #E9C98F; }
+  .xpline .now sup { color: var(--doing); }
+  @media (max-width: 520px) { .xpline li + li { margin-left: 0; } .xpline li + li::before { display: none; } ol.xpline { gap: 8px; } .flags { top: 20px; } .flags svg { width: 34px; height: 17px; } .flags svg + svg { width: 26px; } }
 
   @media (max-width: 860px) { .cards { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { .slide { padding: 24px 18px 18px; } .s-title h3 { font-size: 1.6rem; margin-top: 24px; } }
@@ -251,14 +251,13 @@
     <p class="name">Venkata Pedereddla, Halifax, Canada</p>
     <h1>Twenty years delivering technology, now I lead AI delivery teams that put agents to work, safely and measurably.</h1>
     <div class="xp">
-      <ol class="xpline" aria-label="Career, most recent first"><li class="now"><strong>IBM</strong> <span>Current · 7+ yrs</span></li><li><strong>Microsoft</strong> <span>~2 yrs</span></li><li><strong>CtrlS</strong> <span>6 mo</span></li><li><strong>HCL Tech</strong> <span>4+ yrs</span></li><li><strong>ACI Worldwide</strong> <span>2+ yrs</span></li><li><strong>Wipro</strong> <span>4+ yrs</span></li></ol>
+      <ol class="xpline" aria-label="Career, most recent first"><li class="now">IBM<sup>current · 7+ yrs</sup></li><li>Microsoft<sup>~2 yrs</sup></li><li>CtrlS<sup>6 mo</sup></li><li>HCL Tech<sup>4+ yrs</sup></li><li>ACI Worldwide<sup>2+ yrs</sup></li><li>Wipro<sup>4+ yrs</sup></li></ol>
     </div>
     <p class="tagline">Building practical AI agents, with the governance needed to trust them.</p>
     <div class="intro">
       <p>I'm a technical program manager with 20+ years of experience, from network engineering to enterprise transformation at IBM and Microsoft. Today I lead AI program delivery teams, taking agentic AI from proof of concept to governed production: MCP tool servers, evaluation gates, and agents that work alongside engineers.</p>
       <p>I run my own delivery the same way. GitHub is the single source of truth, and GitHub Copilot works as a delivery agent with custom skills, drafting stories, status updates and acceptance checks while my team and I make the calls.</p>
       <p>My focus is turning AI from a tool people use into systems that do real work safely, transparently and under human control, in the programs I lead and in the agents I build myself.</p>
-      <p>This site is my public build log: the agents I build, the architecture behind them, the guardrails that constrain them, and what I learn along the way.</p>
     </div>
     <ul class="links">
       <li><a href="#jobpilot">View JobPilot</a></li>
