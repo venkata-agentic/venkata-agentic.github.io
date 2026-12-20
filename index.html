@@ -206,19 +206,14 @@
   .flags { position: absolute; top: 32px; right: 0; display: flex; gap: 10px; }
   .flags svg { width: 42px; height: 21px; border-radius: 3px; box-shadow: 0 0 0 1px var(--rule); }
   .flags svg + svg { width: 32px; }
-  .xp { margin: 32px 0 28px; overflow-x: auto; }
-  ol.xpline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(120px, 1fr)); min-width: 720px; max-width: 880px; }
-  .xpline li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
-  .xpline li::before { content: ""; position: absolute; top: 48px; left: 0; right: 0; height: 2px; background: var(--rule); z-index: 0; }
-  .xpline li:first-child::before { left: 50%; }
-  .xpline li:last-child::before { right: 50%; }
-  .xpline .badge { display: flex; align-items: center; justify-content: center; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0 10px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; font-weight: 600; font-size: 0.8rem; color: var(--ink); line-height: 1.2; }
-  .xpline .node { position: relative; z-index: 1; width: 14px; height: 14px; margin: 4px 0 6px; border-radius: 50%; background: var(--paper); border: 3px solid var(--next); }
-  .xpline .now .badge { border-color: var(--doing); box-shadow: 0 0 0 1px var(--doing); }
-  .xpline .now .node { border-color: var(--doing); background: var(--doing); }
-  .xpline .yrs { font-weight: 600; color: var(--ink); font-size: 0.78rem; }
-  .xpline .now .yrs { color: var(--doing); }
-  .xpline .dates { color: var(--muted); font-size: 0.72rem; }
+  .xp { margin: 24px 0 24px; }
+  ol.xpline { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; row-gap: 8px; }
+  .xpline li { display: flex; align-items: center; font-size: 0.82rem; white-space: nowrap; }
+  .xpline li + li::before { content: ""; width: 18px; height: 1px; background: var(--rule); margin: 0 6px; }
+  .xpline strong { font-weight: 600; color: var(--ink); padding: 3px 0 3px 9px; border: 1px solid #E3E7EC; border-right: 0; border-radius: 999px 0 0 999px; background: #fff; }
+  .xpline span { color: var(--muted); padding: 3px 9px 3px 5px; border: 1px solid #E3E7EC; border-left: 0; border-radius: 0 999px 999px 0; background: #fff; }
+  .xpline .now strong, .xpline .now span { border-color: #E9C98F; }
+  .xpline .now span { color: var(--doing); font-weight: 600; }
   @media (max-width: 520px) { .flags { top: 20px; } .flags svg { width: 34px; height: 17px; } .flags svg + svg { width: 26px; } }
 
   @media (max-width: 860px) { .cards { grid-template-columns: minmax(0, 1fr); } }
@@ -256,7 +251,7 @@
     <p class="name">Venkata Pedereddla, Halifax, Canada</p>
     <h1>Twenty years delivering technology, now I lead AI delivery teams that put agents to work, safely and measurably.</h1>
     <div class="xp">
-      <ol class="xpline" aria-label="Career timeline, most recent first"><li class="now"><span class="badge">IBM</span><span class="node" aria-hidden="true"></span><span class="yrs">Current · 7+ yrs</span><span class="dates">2019–now</span></li><li><span class="badge">Microsoft</span><span class="node" aria-hidden="true"></span><span class="yrs">~2 yrs</span><span class="dates">2018–19</span></li><li><span class="badge">CtrlS Datacenters</span><span class="node" aria-hidden="true"></span><span class="yrs">6 mo</span><span class="dates">2017</span></li><li><span class="badge">HCL Tech</span><span class="node" aria-hidden="true"></span><span class="yrs">4+ yrs</span><span class="dates">2012–17</span></li><li><span class="badge">ACI Worldwide</span><span class="node" aria-hidden="true"></span><span class="yrs">2+ yrs</span><span class="dates">2010–12</span></li><li><span class="badge">Wipro</span><span class="node" aria-hidden="true"></span><span class="yrs">4+ yrs</span><span class="dates">2006–10</span></li></ol>
+      <ol class="xpline" aria-label="Career, most recent first"><li class="now"><strong>IBM</strong> <span>Current · 7+ yrs</span></li><li><strong>Microsoft</strong> <span>~2 yrs</span></li><li><strong>CtrlS</strong> <span>6 mo</span></li><li><strong>HCL Tech</strong> <span>4+ yrs</span></li><li><strong>ACI Worldwide</strong> <span>2+ yrs</span></li><li><strong>Wipro</strong> <span>4+ yrs</span></li></ol>
     </div>
     <p class="tagline">Building practical AI agents, with the governance needed to trust them.</p>
     <div class="intro">
