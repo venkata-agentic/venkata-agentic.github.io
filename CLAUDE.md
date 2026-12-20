@@ -20,7 +20,7 @@ There is no build, lint or test step. Open `index.html` in a browser to preview.
 - **Milestones** (`ol.milestones`) are in build order, with status classes `s-done`, `s-doing` and `s-next`.
 - **The build log** (`dl.log`) shows only the latest entry. Replace it rather than adding to it.
 - **Notes** (`article.note` in the Notes section) are dated write-ups, newest first, each with a `<time>` and an `h3`. Unlike the build log, notes accumulate; don't replace them.
-- **Observability radar** (`ol.radar` in the Observability section) is four phases left to right, each with a concept, a metric and a control. It summarizes public Langfuse updates in my own words: no logos, screenshots, downloads or copied text, and keep the short disclaimer under it.
+- **Observability deck** (`.deck` in the Observability section) is an 8-slide carousel with no JavaScript: hidden radios `d1`–`d8` drive `.track` through one `:checked` translate rule per slide, and each slide's arrows are `<label for>` the neighbouring radio. A new slide needs its own radio, translate rule, dot, and `N / total` counters updated on every slide. Slide 2 holds `ol.radar` (four phases, each with a concept, a metric and a control). It summarizes public Langfuse updates in my own words: no logos, screenshots, downloads, copied text or client details, Langfuse's figures marked "as Langfuse reports", and keep the short disclaimer under it.
 
 ## Content that must stay in sync
 

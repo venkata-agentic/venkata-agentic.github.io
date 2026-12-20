@@ -148,7 +148,63 @@
   .radar .when { display: block; font-weight: 600; color: var(--muted); font-size: 0.85rem; margin-bottom: 4px; }
   .radar h3 { font-size: 1.15rem; margin: 0 0 8px; }
   .radar p { font-size: 0.92rem; margin: 0 0 10px; }
-  .radar .k { font-weight: 600; color: var(--ink); }
+  /* Observability deck: CSS-only carousel driven by hidden radios */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .deck { position: relative; margin: 24px 0 16px; }
+  .viewport { overflow: hidden; border-radius: 10px; width: 100%; }
+  .track { display: flex; }
+  .slide { flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 32px 32px 24px; background: #fff; border: 1px solid var(--rule); border-radius: 10px; display: flex; flex-direction: column; }
+  .slide > .snav { margin-top: auto; }
+  .slide .when { display: block; font-weight: 600; color: var(--muted); font-size: 0.85rem; margin-bottom: 4px; }
+  .slide h3 { margin-bottom: 8px; }
+  .slide .sub { color: var(--muted); }
+  .slide h4 { font-size: 1.05rem; margin: 6px 0 6px; }
+  .s-title { background: var(--trace-bg); color: var(--trace-ink); border-color: var(--trace-bg); }
+  .s-title h3 { font-size: 2rem; color: #fff; margin-top: 48px; }
+  .s-title .sub, .s-title .when, .s-dark .when { color: #F4B740; }
+  .dotline { display: flex; justify-content: space-between; align-items: center; margin: 40px 0 32px; background: linear-gradient(#5B6576, #5B6576) center / 100% 2px no-repeat; }
+  .dotline i { width: 14px; height: 14px; border-radius: 50%; background: #2A9D8F; }
+  .dotline i.now { background: #F4B740; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 8px 0 16px; }
+  .card { background: var(--paper); border-radius: 8px; padding: 16px; }
+  .card .big { display: block; font-size: 1.9rem; font-weight: 700; font-variation-settings: "wdth" 80; color: var(--done); line-height: 1.1; }
+  .card .lbl { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+  .card p { font-size: 0.9rem; margin: 0; }
+  .mc { font-size: 0.92rem; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .mc .k, .radar .k { font-weight: 600; color: var(--ink); }
+  .tscroll { overflow-x: auto; margin: 8px 0 16px; }
+  table.fmap { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.8rem; }
+  .fmap th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 4px; }
+  .fmap tbody th { color: var(--ink); white-space: nowrap; padding-right: 10px; }
+  .fmap td { padding: 4px; border-top: 1px dashed var(--rule); vertical-align: middle; }
+  .fmap td span { display: block; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 6px; line-height: 1.25; }
+  .s-dark { background: var(--trace-bg); color: var(--trace-ink); border-color: var(--trace-bg); }
+  .s-dark h3, .s-dark h4 { color: #fff; }
+  ol.apply { list-style: none; padding: 0; margin: 8px 0 16px; display: grid; gap: 14px; }
+  ol.apply li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
+  ol.apply .n { width: 32px; height: 32px; border-radius: 50%; background: #F4B740; color: var(--trace-bg); font-weight: 700; display: grid; place-items: center; }
+  ol.apply p { margin: 0; font-size: 0.95rem; }
+  .snav { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 16px; }
+  .arw { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 1.6rem; line-height: 1; cursor: pointer; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); user-select: none; }
+  .arw:hover { border-color: var(--link); color: var(--link); }
+  .arw.off { opacity: 0.35; cursor: default; }
+  .s-title .arw, .s-dark .arw { background: transparent; color: #fff; border-color: #5B6576; }
+  .cnt { font-size: 0.85rem; color: var(--muted); min-width: 44px; text-align: center; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .dots label { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); cursor: pointer; }
+  #d1:checked ~ .dots label[for="d1"], #d2:checked ~ .dots label[for="d2"], #d3:checked ~ .dots label[for="d3"], #d4:checked ~ .dots label[for="d4"], #d5:checked ~ .dots label[for="d5"], #d6:checked ~ .dots label[for="d6"], #d7:checked ~ .dots label[for="d7"], #d8:checked ~ .dots label[for="d8"] { background: var(--ink); }
+  #d1:focus-visible ~ .dots label[for="d1"], #d2:focus-visible ~ .dots label[for="d2"], #d3:focus-visible ~ .dots label[for="d3"], #d4:focus-visible ~ .dots label[for="d4"], #d5:focus-visible ~ .dots label[for="d5"], #d6:focus-visible ~ .dots label[for="d6"], #d7:focus-visible ~ .dots label[for="d7"], #d8:focus-visible ~ .dots label[for="d8"] { outline: 2px solid var(--link); outline-offset: 3px; }
+  #d2:checked ~ .viewport .track { transform: translateX(-100%); }
+  #d3:checked ~ .viewport .track { transform: translateX(-200%); }
+  #d4:checked ~ .viewport .track { transform: translateX(-300%); }
+  #d5:checked ~ .viewport .track { transform: translateX(-400%); }
+  #d6:checked ~ .viewport .track { transform: translateX(-500%); }
+  #d7:checked ~ .viewport .track { transform: translateX(-600%); }
+  #d8:checked ~ .viewport .track { transform: translateX(-700%); }
+  @media (prefers-reduced-motion: no-preference) { .track { transition: transform 0.45s ease; } }
+  @media (max-width: 860px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .slide { padding: 24px 18px 18px; } .s-title h3 { font-size: 1.6rem; margin-top: 24px; } }
+
   .disclaimer { font-size: 0.82rem; color: var(--muted); max-width: var(--measure); }
 
   footer { padding: 40px 0 64px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
@@ -268,7 +324,20 @@
         <h2 id="h-obs">Observability radar</h2>
         <div class="body">
           <p>How I'd measure and govern agentic AI in production, read against how one observability platform's releases evolved from June to December 2026. Each phase pairs a concept with a metric I'd track and a control I'd set.</p>
-          <ol class="radar">
+          <div class="deck">
+            <input type="radio" name="obsdeck" id="d1" class="vh" aria-label="Show slide 1 of 8" checked><input type="radio" name="obsdeck" id="d2" class="vh" aria-label="Show slide 2 of 8"><input type="radio" name="obsdeck" id="d3" class="vh" aria-label="Show slide 3 of 8"><input type="radio" name="obsdeck" id="d4" class="vh" aria-label="Show slide 4 of 8"><input type="radio" name="obsdeck" id="d5" class="vh" aria-label="Show slide 5 of 8"><input type="radio" name="obsdeck" id="d6" class="vh" aria-label="Show slide 6 of 8"><input type="radio" name="obsdeck" id="d7" class="vh" aria-label="Show slide 7 of 8"><input type="radio" name="obsdeck" id="d8" class="vh" aria-label="Show slide 8 of 8">
+            <div class="viewport"><div class="track">
+              <article class="slide s-title" aria-label="Slide 1 of 8: Observability for agentic AI">
+                <span class="when">Jun – Dec 2026</span>
+                <h3>Observability for agentic AI</h3>
+                <p class="sub">Seven months of one platform's public releases, read as the metrics and controls I'd put around agents in production.</p>
+                <div class="dotline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="now"></i></div>
+                <div class="snav"><span class="arw off" aria-hidden="true">&lsaquo;</span><span class="cnt">1 / 8</span><label for="d2" class="arw" aria-label="Next slide">&rsaquo;</label></div>
+              </article>
+              <article class="slide" aria-label="Slide 2 of 8: Four phases">
+                <span class="when">The arc</span>
+                <h3>Four phases, left to right</h3>
+                <ol class="radar">
             <li>
               <span class="when">Jun – Jul 2026</span>
               <h3>Visibility</h3>
@@ -298,6 +367,55 @@
               <p><span class="k">Control:</span> trajectory evals as a promotion gate.</p>
             </li>
           </ol>
+                <div class="snav"><label for="d1" class="arw" aria-label="Previous slide">&lsaquo;</label><span class="cnt">2 / 8</span><label for="d3" class="arw" aria-label="Next slide">&rsaquo;</label></div>
+              </article>
+              <article class="slide" aria-label="Slide 3 of 8: Feature map">
+                <span class="when">Feature map</span>
+                <h3>Where each capability landed</h3>
+                <div class="tscroll"><table class="fmap"><thead><tr><th scope="col"><span class="vh">Theme</span></th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th></tr></thead><tbody><tr><th scope="row">Tracing &amp; UI</th><td><span>Filter search bar</span></td><td><span>Charts, graph view</span></td><td><span>Responsive timeline</span></td><td></td><td><span>Session view</span></td><td><span>New trace UI</span></td><td><span>Unified trace + session</span></td></tr><tr><th scope="row">Evaluations</th><td></td><td></td><td><span>Multi-modal evaluators</span></td><td><span>Fast judges, backfills</span></td><td><span>Decision models</span></td><td><span>Topics</span></td><td><span>Trace evaluations</span></td></tr><tr><th scope="row">Agents &amp; MCP</th><td><span>Assistant via MCP</span></td><td><span>Dashboards via MCP</span></td><td></td><td><span>Assistant sandbox</span></td><td><span>Skill management</span></td><td></td><td><span>Charts via MCP</span></td></tr><tr><th scope="row">Gateway &amp; cost</th><td><span>Monitors &amp; alerts</span></td><td></td><td></td><td></td><td></td><td><span>AI Gateway, budgets</span></td><td><span>Virtual models, rate limits</span></td></tr><tr><th scope="row">Governance</th><td></td><td></td><td></td><td></td><td><span>Scoped keys, FIPS</span></td><td><span>Read-access audit</span></td><td><span>Org keys, SCIM groups</span></td></tr></tbody></table></div>
+                <div class="snav"><label for="d2" class="arw" aria-label="Previous slide">&lsaquo;</label><span class="cnt">3 / 8</span><label for="d4" class="arw" aria-label="Next slide">&rsaquo;</label></div>
+              </article>
+              <article class="slide" aria-label="Slide 4 of 8: Making trace data visible">
+                <span class="when">Jun – Jul 2026</span>
+                <h3>Making trace data visible</h3>
+                <p class="sub">Watch any metric, ask questions of the data, and chart the slice you already filtered.</p>
+                <div class="cards"><div class="card"><span class="big">100+</span><span class="lbl">frameworks and tools, as Langfuse reports</span><h4>Monitors &amp; alerts</h4><p>Cost, quality or latency rules that alert Slack, a webhook or a CI workflow when values drift.</p></div><div class="card"><span class="big">MCP</span><span class="lbl">how the in-app assistant reads data</span><h4>Ask your data</h4><p>Plain-language questions over traces, scores and prompts, such as the slowest traces yesterday.</p></div><div class="card"><span class="big">DAG</span><span class="lbl">agent runs drawn as the graph they ran</span><h4>Charts &amp; graphs</h4><p>Any filtered table becomes a chart; dashboards can be managed as code.</p></div></div>
+                <p class="mc"><span class="k">Metric I'd track:</span> p95 latency, cost per trace, error rate. <span class="k">Control I'd set:</span> alert thresholds routed to on-call.</p>
+                <div class="snav"><label for="d3" class="arw" aria-label="Previous slide">&lsaquo;</label><span class="cnt">4 / 8</span><label for="d5" class="arw" aria-label="Next slide">&rsaquo;</label></div>
+              </article>
+              <article class="slide" aria-label="Slide 5 of 8: Evaluation at scale">
+                <span class="when">Aug – Sep 2026</span>
+                <h3>Evaluation at scale</h3>
+                <p class="sub">A faster data model, then judges cheap enough to score every observation, not a sample.</p>
+                <div class="cards"><div class="card"><span class="big">165×</span><span class="lbl">faster UI and APIs at best, as Langfuse reports</span><h4>New data model</h4><p>Table loads move from seconds to milliseconds on large projects.</p></div><div class="card"><span class="big">$0.042</span><span class="lbl">per million input tokens for a decision-model judge, as reported</span><h4>Score everything</h4><p>Typed answers with probabilities in under a second, so alerts fire in time.</p></div><div class="card"><span class="big">6 mo</span><span class="lbl">of past traffic can be backfilled</span><h4>Backfills &amp; experiments</h4><p>Score history with a cost estimate first, then jump straight to regressed items.</p></div></div>
+                <p class="mc"><span class="k">Metric I'd track:</span> groundedness, hallucination rate, eval coverage. <span class="k">Control I'd set:</span> no release below the eval-gate thresholds.</p>
+                <div class="snav"><label for="d4" class="arw" aria-label="Previous slide">&lsaquo;</label><span class="cnt">5 / 8</span><label for="d6" class="arw" aria-label="Next slide">&rsaquo;</label></div>
+              </article>
+              <article class="slide" aria-label="Slide 6 of 8: Governing agents and AI traffic">
+                <span class="when">Oct – Nov 2026</span>
+                <h3>Governing agents and AI traffic</h3>
+                <p class="sub">Skills versioned like prompts, one entry point for model calls, and clustering that surfaces unknown failures.</p>
+                <div class="cards"><div class="card"><span class="big">&lt;3 ms</span><span class="lbl">median gateway overhead, as Langfuse reports</span><h4>AI gateway</h4><p>Spend per person and model, budgets, and guardrails that block or redact PII and secrets.</p></div><div class="card"><span class="big">4</span><span class="lbl">facets: intent, sentiment, outcome, issues</span><h4>Topic clustering</h4><p>New failure modes emerge from live traffic before anyone writes an evaluator.</p></div><div class="card"><span class="big">Skills</span><span class="lbl">versioned next to prompts</span><h4>Access &amp; audit</h4><p>Scoped, expiring keys and logs of who read which traces.</p></div></div>
+                <p class="mc"><span class="k">Metric I'd track:</span> spend per user and model, budget burn. <span class="k">Control I'd set:</span> model access policies, scoped keys, audit trail.</p>
+                <div class="snav"><label for="d5" class="arw" aria-label="Previous slide">&lsaquo;</label><span class="cnt">6 / 8</span><label for="d7" class="arw" aria-label="Next slide">&rsaquo;</label></div>
+              </article>
+              <article class="slide" aria-label="Slide 7 of 8: Agent-native observability">
+                <span class="when">Dec 2026</span>
+                <h3>Agent-native observability</h3>
+                <p class="sub">Judge the whole trajectory, not just the final answer, and let agents query metrics themselves.</p>
+                <div class="cards"><div class="card"><span class="big">Trace</span><span class="lbl">level evaluations, in beta</span><h4>Whole-run judges</h4><p>Did the agent solve the task, call the right tools in order, and do what it claims?</p></div><div class="card"><span class="big">Virtual</span><span class="lbl">models with load balancing and fallbacks</span><h4>Gateway policies</h4><p>Fallback on rate limits and timeouts, group budgets, per-caller rate limits.</p></div><div class="card"><span class="big">In chat</span><span class="lbl">charts served next to an agent's answer</span><h4>Metrics on demand</h4><p>Ask a coding agent for a metric and get a live chart back.</p></div></div>
+                <p class="mc"><span class="k">Metric I'd track:</span> task success, tool-call accuracy, cost per resolved task. <span class="k">Control I'd set:</span> trajectory evals as a promotion gate.</p>
+                <div class="snav"><label for="d6" class="arw" aria-label="Previous slide">&lsaquo;</label><span class="cnt">7 / 8</span><label for="d8" class="arw" aria-label="Next slide">&rsaquo;</label></div>
+              </article>
+              <article class="slide s-dark" aria-label="Slide 8 of 8: How I apply it">
+                <span class="when">So what</span>
+                <h3>How I apply it in AI delivery</h3>
+                <ol class="apply"><li><span class="n">1</span><div><h4>Trajectory and output evals</h4><p>Release gates on groundedness, tool-call accuracy and red-team results before promotion.</p></div></li><li><span class="n">2</span><div><h4>Gateway budgets and policies</h4><p>Model access, cost per user and guardrails in front of enterprise agent traffic.</p></div></li><li><span class="n">3</span><div><h4>Topic clustering</h4><p>Finding failure modes in production traces before writing the next evaluator.</p></div></li><li><span class="n">4</span><div><h4>Versioned skills</h4><p>Treating delivery-agent skills like code: reviewed, versioned and traceable in source control.</p></div></li></ol>
+                <div class="snav"><label for="d7" class="arw" aria-label="Previous slide">&lsaquo;</label><span class="cnt">8 / 8</span><span class="arw off" aria-hidden="true">&rsaquo;</span></div>
+              </article>
+            </div></div>
+            <div class="dots"><label for="d1" aria-label="Go to slide 1"></label><label for="d2" aria-label="Go to slide 2"></label><label for="d3" aria-label="Go to slide 3"></label><label for="d4" aria-label="Go to slide 4"></label><label for="d5" aria-label="Go to slide 5"></label><label for="d6" aria-label="Go to slide 6"></label><label for="d7" aria-label="Go to slide 7"></label><label for="d8" aria-label="Go to slide 8"></label></div>
+          </div>
           <p class="disclaimer">Independent summary of public Langfuse product updates; not affiliated with or endorsed by Langfuse. Analysis and metrics are my own.</p>
         </div>
       </div>
